@@ -435,6 +435,7 @@ const total = pad(services.length);
 
 <script>
   import { gsap, reduceMotion } from '../scripts/motion';
+  import { playStatic } from '../scripts/tv-static';
 
   const section = document.querySelector<HTMLElement>('.services')!;
   const levels = [...section.querySelectorAll<HTMLElement>('.level')];
@@ -456,7 +457,8 @@ const total = pad(services.length);
     });
 
     if (animate && !reduceMotion && active >= 0) {
-      // CRT "channel change": a quick bright, squashed flicker in hard steps
+      // CRT "channel change": static noise, plus a quick squashed flicker in hard steps
+      playStatic(panels[active]);
       gsap.fromTo(
         panels[active],
         { opacity: 0, scaleY: 0.9, filter: 'brightness(2.5)' },

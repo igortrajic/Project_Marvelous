@@ -233,6 +233,14 @@ const links = [
 </style>
 
 <script>
+  import { coinBurst } from '../scripts/fx';
+
+  // Inserting a coin: a burst of pixel coins pops out of the button
+  document.querySelector('.coin-btn')?.addEventListener('click', (e) => {
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    coinBurst(r.left + r.width / 2, r.top + r.height / 2);
+  });
+
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
   const nav = document.querySelector<HTMLElement>('#site-nav')!;
   const label = toggle.querySelector('.menu-toggle-label')!;

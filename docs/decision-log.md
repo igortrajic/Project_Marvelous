@@ -16,4 +16,6 @@
 
 **Accessible from the start.** Animations can be turned off by the visitor's system setting, and everything works with a keyboard. A fun site shouldn't exclude anyone.
 
+**Effects that stay in the background.** The pixel trail, coins and TV static are short and never block anything. They're turned off for people who ask their system for less motion, and the trail is only for mouse users. The "Let's chat" coins pop up and then rain down the screen, because the button sits at the top and coins flying upward would be gone instantly.
+
 **Small effects now, mini-game at the end.** I'll add three small effects that fit the theme: a pixel cursor trail, a coin burst on the contact button, and TV static between levels. A secret mini-game is planned for the end, only if there's time, so it never puts the main page at risk.
