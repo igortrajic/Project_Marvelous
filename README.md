@@ -5,6 +5,7 @@ Homepage redesign exercise built with Astro, GSAP (ScrollTrigger + SplitText) an
 ```bash
 npm install
 npm run dev      # http://localhost:4321
+npm run check    # type check
 npm run build    # static site in dist/
 ```
 
@@ -13,3 +14,11 @@ npm run build    # static site in dist/
 - Shared motion setup (smooth scroll, cursor glow): `src/scripts/motion.ts`
 
 Scoreboard numbers in `src/components/Hero.astro` are placeholders.
+
+## Docs
+
+- What v1 is: `docs/contract.md`
+- Decisions and why: `docs/decision-log.md`
+- Glossary (Level, Boss, Loot…): `CONTEXT.md`
+- Parked ideas: `docs/ideas/`
+- For the AI agent: `CLAUDE.md`
