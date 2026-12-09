@@ -13,7 +13,8 @@ export const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)'
 export let lenis: Lenis | null = null;
 
 if (!reduceMotion) {
-  lenis = new Lenis({ anchors: { offset: -64 } });
+  // anchors: smooth-scroll to #links. The offset under the fixed header comes from scroll-padding-top in global.css
+  lenis = new Lenis({ anchors: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis?.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

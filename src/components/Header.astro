@@ -238,6 +238,7 @@ const links = [
 
 <script>
   import { coinBurst } from '../scripts/fx';
+  import { lenis } from '../scripts/motion';
 
   // Inserting a coin: a burst of pixel coins pops out of the button
   document.querySelector('.coin-btn')?.addEventListener('click', (e) => {
@@ -249,17 +250,31 @@ const links = [
   const nav = document.querySelector<HTMLElement>('#site-nav')!;
   const label = toggle.querySelector('.menu-toggle-label')!;
 
+  // Everything behind the open menu: made "inert" so Tab, clicks and screen readers
+  // can't reach it. Focus then stays in the header (logo, Resume button, menu links).
+  const behind = [...document.querySelectorAll<HTMLElement>('.skip-link, main, body > footer')];
+  const desktop = window.matchMedia('(min-width: 60rem)');
+
   function setOpen(open: boolean) {
+    behind.forEach((el) => (el.inert = open));
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
     label.textContent = open ? 'Resume' : 'Menu';
+    // Lock the page behind the menu. overflow: hidden stops native scrolling (touch, reduced motion),
+    // but Lenis scrolls the page itself on mouse wheel, so it must be paused too.
     document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) lenis?.stop();
+    else lenis?.start();
     if (open) nav.querySelector('a')?.focus();
   }
 
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  // The pause menu only exists on small screens: close it if the window becomes wide
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && nav.classList.contains('is-open')) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) {

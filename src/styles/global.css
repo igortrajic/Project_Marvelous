@@ -7,6 +7,8 @@
 }
 
 html {
+  /* Anchor jumps stop below the fixed header instead of under it */
+  scroll-padding-top: var(--header-h);
   background: var(--ink);
   color: var(--cream);
   font-family: var(--font-body);

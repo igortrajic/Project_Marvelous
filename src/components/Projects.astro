@@ -420,7 +420,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     prev.disabled = shelf.scrollLeft <= 2;
     next.disabled = shelf.scrollLeft >= max - 2;
 
-    const index = Math.min(Math.round(shelf.scrollLeft / step()) + 1, projectCount);
+    // Counts the left-most cartridge. On wide screens the last ones never reach the left edge,
+    // so at the end of the shelf we show the last project.
+    const index = next.disabled
+      ? projectCount
+      : Math.min(Math.round(shelf.scrollLeft / step()) + 1, projectCount);
     if (index !== shown) {
       shown = index;
       current.textContent = String(index).padStart(2, '0');

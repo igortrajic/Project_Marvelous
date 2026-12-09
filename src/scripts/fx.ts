@@ -177,9 +177,12 @@ function startTrail() {
     px = x;
     py = y;
   });
-  document.addEventListener('pointerleave', () => {
-    px = py = null;
-  });
+  // Forget the last point when the mouse leaves the window or the tab loses focus,
+  // so coming back elsewhere doesn't draw a line across the screen.
+  // (pointerleave fires on elements, not on document, so it listens on <html>.)
+  const reset = () => (px = py = null);
+  document.documentElement.addEventListener('pointerleave', reset);
+  window.addEventListener('blur', reset);
 }
 
 if (!reduceMotion) {

@@ -22,7 +22,16 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifItalic} as="font" type="font/woff2" crossorigin />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Safety net: if the hero intro script hasn't started after 4 s (failed to load, error...),
+      // show the hero without animation instead of an empty title screen.
+      setTimeout(function () {
+        if (!document.documentElement.classList.contains('hero-ready')) {
+          document.documentElement.classList.add('no-intro');
+        }
+      }, 4000);
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -99,8 +99,10 @@ const pad = (n: number) => String(n).padStart(4, '0');
     justify-items: center;
     gap: 1.5rem;
   }
-  :global(.js) .hero-inner {
-    opacity: 0; /* revealed by the intro animation (opacity keeps it readable for screen readers) */
+  /* Hidden until the intro animation reveals it (opacity keeps it readable for screen readers).
+     .no-intro is the safety net from Base.astro if the intro script never starts. */
+  :global(.js:not(.no-intro)) .hero-inner {
+    opacity: 0;
   }
 
   .kicker {
@@ -202,6 +204,8 @@ const pad = (n: number) => String(n).padStart(4, '0');
 <script>
   import { gsap, SplitText, reduceMotion } from '../scripts/motion';
 
+  // Tell the safety net in Base.astro that the intro script is running
+  document.documentElement.classList.add('hero-ready');
   const hero = document.querySelector<HTMLElement>('.hero')!;
   const inner = hero.querySelector<HTMLElement>('.hero-inner')!;
   // Always search inside the hero: other sections use the same class names (e.g. .kicker)
