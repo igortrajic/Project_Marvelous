@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# Personal notes, not part of the project
+docs/how-i-work.md
