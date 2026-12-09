@@ -1,0 +1,30 @@
+/* Design tokens: change the look of the whole site from here. */
+:root {
+  /* Palette, built on the agency's own colors */
+  --ink: #1b1b1b;          /* background */
+  --ink-2: #232220;        /* raised surfaces */
+  --ink-3: #363636;        /* borders, lines */
+  --amber: #ffab05;        /* main "neon" */
+  --amber-soft: #ffd480;   /* hover, highlights */
+  --cream: #f1ede4;        /* text */
+  --muted: #a8a59f;        /* secondary text */
+
+  --glow: 0 0 0.4em rgb(255 171 5 / 0.55), 0 0 1.4em rgb(255 171 5 / 0.25);
+
+  /* Type */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+  --font-hud: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-pixel: 'Press Start 2P', var(--font-hud);
+
+  /* Fluid sizes */
+  --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-hero: clamp(3rem, 1.6rem + 7vw, 8.5rem);
+
+  /* Spacing */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-h: 4rem;
+  --radius: 4px;
+}
