@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
 ---
 
 <Base
@@ -12,9 +13,11 @@ import Hero from '../components/Hero.astro';
   <main id="main">
     <Hero />
 
-    <!-- Next stage: services as a level select. Temporary placeholder. -->
-    <section id="level-select" class="next-stage" aria-label="Next stage">
-      <p class="hud">Level 01 · Services</p>
+    <Services />
+
+    <!-- Next stage: projects as cartridges. Temporary placeholder. -->
+    <section id="projects" class="next-stage" aria-label="Next stage">
+      <p class="hud">World 02 · Projects</p>
       <p class="loading">Loading next stage<span aria-hidden="true">...</span></p>
     </section>
   </main>

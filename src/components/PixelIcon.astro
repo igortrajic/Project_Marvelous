@@ -1,0 +1,23 @@
+---
+// Draws a pixel-art icon from rows of characters ('#' main, 'o' highlight).
+interface Props {
+  rows: string[];
+  class?: string;
+}
+const { rows, class: className } = Astro.props;
+const pixels = rows.flatMap((row, y) =>
+  [...row].flatMap((c, x) => (c === '#' || c === 'o' ? [{ x, y, soft: c === 'o' }] : [])),
+);
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  {pixels.map((p) => (
+    <rect x={p.x} y={p.y} width="1" height="1" fill={p.soft ? 'var(--amber-soft)' : 'currentColor'} />
+  ))}
+</svg>

@@ -1,0 +1,528 @@
+---
+// "Level select": the 6 services.
+// Without JS every level is shown, stacked. With JS:
+//  - desktop: level map on the left, the selected level plays on a CRT screen on the right
+//  - mobile:  an accordion, one level open at a time
+import { services } from '../data/services';
+import PixelIcon from './PixelIcon.astro';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const total = pad(services.length);
+---
+
+<section id="level-select" class="services" aria-labelledby="services-title">
+  <header class="intro">
+    <p class="hud kicker">World 01 <span aria-hidden="true">·</span> Services</p>
+    <h2 id="services-title">
+      Six levels, from first idea to launch day. <em>And beyond.</em>
+    </h2>
+  </header>
+
+  <p class="select-label" aria-hidden="true">Select level</p>
+
+  <ol class="levels" style={`--count: ${services.length}`}>
+    {services.map((s, i) => {
+      const n = pad(i + 1);
+      return (
+        <li class="level" data-level={i}>
+          <h3 style={`--row: ${i + 1}`}>
+            <button
+              class="level-btn"
+              id={`lv-${s.id}-btn`}
+              aria-expanded="true"
+              aria-controls={`lv-${s.id}`}
+            >
+              <span class="node" aria-hidden="true">{n}</span>
+              <span class="label">
+                <span class="lv">LV.{n}</span>
+                <span class="name">{s.title}</span>
+              </span>
+              <span class="status" aria-hidden="true">Play</span>
+            </button>
+          </h3>
+
+          <div class="panel" id={`lv-${s.id}`} role="region" aria-labelledby={`lv-${s.id}-btn`}>
+            <div class="screen-top" aria-hidden="true">
+              <span>Stage {n} / {total}</span>
+              <span class="rec">Live</span>
+            </div>
+
+            <div class="panel-body">
+              {s.video ? (
+                <video class="clip" src={s.video} muted loop playsinline preload="none" aria-hidden="true" />
+              ) : (
+                <PixelIcon rows={s.icon} class="icon" />
+              )}
+
+              <div class="panel-text">
+                <p class="panel-title" aria-hidden="true">{s.title}</p>
+                <p class="desc">{s.blurb}</p>
+
+                <dl class="stats">
+                  <div>
+                    <dt class="hud">Boss</dt>
+                    <dd class="boss">
+                      {s.boss} <span class="ko">K.O.</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="hud">Loot</dt>
+                    <dd>
+                      <ul class="loot">
+                        {s.loot.map((item) => <li>{item}</li>)}
+                      </ul>
+                    </dd>
+                  </div>
+                </dl>
+
+                <a class="enter" href="#">
+                  <span aria-hidden="true">▸</span> Enter level<span class="sr-only">: {s.title}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</section>
+
+<style>
+  .services {
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: clamp(5rem, 10vw, 9rem) var(--gutter);
+  }
+
+  .intro {
+    display: grid;
+    gap: 1rem;
+    max-width: 50rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .kicker {
+    margin: 0;
+    color: var(--amber);
+  }
+  .intro h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .intro em {
+    color: var(--amber);
+    text-shadow: var(--glow);
+  }
+
+  .select-label {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    color: var(--amber);
+    animation: blink 1.2s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0.35; }
+  }
+
+  /* ---------- Level list (mobile first: accordion) ---------- */
+  .levels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .level h3 {
+    margin: 0;
+    font: inherit;
+  }
+
+  .level-btn {
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    font: inherit;
+    text-align: left;
+    color: var(--cream);
+    background: var(--ink-2);
+    border: 1px solid var(--ink-3);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .level-btn:hover {
+    border-color: var(--amber-soft);
+  }
+
+  .node {
+    position: relative;
+    z-index: 1;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--ink);
+    border: 2px solid var(--ink-3);
+    transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .label {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .lv {
+    font-family: var(--font-hud);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+    line-height: 1.1;
+  }
+  .status {
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    color: var(--amber);
+    opacity: 0;
+  }
+
+  /* Selected level */
+  .level.is-active .level-btn {
+    border-color: var(--amber);
+  }
+  .level.is-active .node {
+    color: var(--ink);
+    background: var(--amber);
+    border-color: var(--amber);
+    box-shadow: var(--glow);
+  }
+  .level.is-active .name {
+    color: var(--amber-soft);
+  }
+  .level.is-active .status {
+    opacity: 1;
+  }
+  .level.is-active .status::before {
+    content: '▸ ';
+    animation: blink 0.8s steps(1) infinite;
+  }
+
+  /* ---------- Panel (the level's "screen") ---------- */
+  .panel {
+    position: relative;
+    margin-top: 0.5rem;
+    padding: 1.25rem;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px),
+      radial-gradient(ellipse at 30% 20%, #2b2720, var(--ink-2) 70%);
+    border: 1px solid rgb(255 171 5 / 0.35);
+    border-radius: 0.75rem;
+    box-shadow: inset 0 0 3rem rgb(0 0 0 / 0.55);
+  }
+  .panel[hidden] {
+    display: none;
+  }
+
+  .screen-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-hud);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .rec::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    background: #ef4462;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .panel-body {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  /* The icon is drawn by PixelIcon.astro, so scoped styles need :global() to reach it */
+  .panel-body :global(.icon) {
+    display: block;
+    width: clamp(4rem, 3rem + 4vw, 7rem);
+    height: auto;
+    color: var(--amber);
+    filter: drop-shadow(0 0 0.35rem rgb(255 171 5 / 0.55));
+  }
+  .clip {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.4rem;
+  }
+
+  .panel-text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .panel-title {
+    display: none; /* the button already shows the name on mobile */
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.3rem + 2vw, 3.25rem);
+    line-height: 1;
+  }
+  .desc {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--cream);
+    text-wrap: pretty;
+  }
+
+  .stats {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  .stats > div {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+  .stats dt {
+    font-size: 0.7rem;
+  }
+  .stats dd {
+    margin: 0;
+  }
+  .boss {
+    font-family: var(--font-hud);
+    font-size: var(--step--1);
+  }
+  .ko {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.35rem;
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    color: var(--ink);
+    background: #ef4462;
+  }
+  .loot {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .loot li {
+    padding: 0.3rem 0.6rem;
+    font-family: var(--font-hud);
+    font-size: 0.75rem;
+    border: 1px dashed var(--ink-3);
+    background: rgb(27 27 27 / 0.6);
+  }
+  .loot li::before {
+    content: '+ ';
+    color: var(--amber);
+  }
+
+  .enter {
+    font-family: var(--font-pixel);
+    font-size: 0.7rem;
+    color: var(--amber);
+    text-decoration: none;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  .enter:hover,
+  .enter:focus-visible {
+    border-color: currentColor;
+  }
+
+  /* ---------- Desktop: map on the left, CRT screen on the right ---------- */
+  @media (min-width: 60rem) {
+    .levels {
+      position: relative;
+      grid-template-columns: minmax(18rem, 24rem) 1fr;
+      grid-template-rows: repeat(var(--count), auto) 1fr;
+      column-gap: clamp(2rem, 5vw, 5rem);
+      row-gap: 0.5rem;
+    }
+    /* Dashed path linking the level nodes */
+    .levels::before {
+      content: '';
+      grid-column: 1;
+      grid-row: 1 / calc(var(--count) + 1);
+      justify-self: start;
+      width: 2px;
+      margin: 1.5rem 0 1.5rem calc(0.75rem + 1.375rem - 1px);
+      background: repeating-linear-gradient(to bottom, var(--ink-3) 0 6px, transparent 6px 12px);
+    }
+    /* Monitor bezel around the screen */
+    .levels::after {
+      content: '';
+      grid-column: 2;
+      grid-row: 1 / -1;
+      border-radius: 1.5rem;
+      background: var(--ink-2);
+      border: 1px solid var(--ink-3);
+      box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.8);
+    }
+
+    .level {
+      display: contents;
+    }
+    .level h3 {
+      grid-column: 1;
+      grid-row: var(--row);
+      position: relative;
+      z-index: 1;
+    }
+    .level-btn {
+      background: none;
+      border-color: transparent;
+    }
+    .level-btn:hover {
+      border-color: transparent;
+      background: rgb(255 171 5 / 0.05);
+    }
+    .level.is-active .level-btn {
+      border-color: transparent;
+      background: rgb(255 171 5 / 0.08);
+    }
+
+    .panel {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      z-index: 1;
+      margin: 0.9rem;
+      padding: clamp(1.5rem, 3vw, 2.75rem);
+      border-radius: 1rem;
+      transform-origin: center;
+    }
+    .panel-body {
+      grid-template-columns: auto 1fr;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .panel-title {
+      display: block;
+    }
+    .stats {
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+    }
+    .clip {
+      width: clamp(10rem, 18vw, 16rem);
+    }
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from '../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('.services')!;
+  const levels = [...section.querySelectorAll<HTMLElement>('.level')];
+  const buttons = levels.map((l) => l.querySelector<HTMLButtonElement>('.level-btn')!);
+  const panels = levels.map((l) => l.querySelector<HTMLElement>('.panel')!);
+  const desktop = window.matchMedia('(min-width: 60rem)');
+
+  let active = 0;
+
+  function render(animate: boolean) {
+    levels.forEach((level, i) => {
+      const on = i === active;
+      level.classList.toggle('is-active', on);
+      buttons[i].setAttribute('aria-expanded', String(on));
+      panels[i].hidden = !on;
+
+      const video = panels[i].querySelector('video');
+      if (video) on && !reduceMotion ? video.play().catch(() => {}) : video.pause();
+    });
+
+    if (animate && !reduceMotion && active >= 0) {
+      // CRT "channel change": a quick bright, squashed flicker in hard steps
+      gsap.fromTo(
+        panels[active],
+        { opacity: 0, scaleY: 0.9, filter: 'brightness(2.5)' },
+        { opacity: 1, scaleY: 1, filter: 'brightness(1)', duration: 0.28, ease: 'steps(5)', clearProps: 'filter,transform' },
+      );
+      gsap.fromTo(levels[active].querySelector('.node'), { scale: 0.7 }, { scale: 1, duration: 0.4, ease: 'back.out(4)' });
+    }
+  }
+
+  function select(i: number) {
+    if (i === active) {
+      // On mobile, tapping the open level closes it. On desktop one level always plays.
+      if (!desktop.matches) {
+        active = -1;
+        render(false);
+      }
+      return;
+    }
+    active = i;
+    render(true);
+  }
+
+  buttons.forEach((btn, i) => {
+    btn.addEventListener('click', () => select(i));
+
+    // Desktop: hovering a level moves the "cursor" to it, like a game menu
+    let timer: number | undefined;
+    btn.addEventListener('mouseenter', () => {
+      if (!desktop.matches) return;
+      timer = window.setTimeout(() => i !== active && select(i), 120);
+    });
+    btn.addEventListener('mouseleave', () => clearTimeout(timer));
+
+    // Arrow keys move between levels
+    btn.addEventListener('keydown', (e) => {
+      const keys: Record<string, number> = {
+        ArrowDown: (i + 1) % buttons.length,
+        ArrowUp: (i - 1 + buttons.length) % buttons.length,
+        Home: 0,
+        End: buttons.length - 1,
+      };
+      if (e.key in keys) {
+        e.preventDefault();
+        buttons[keys[e.key]].focus();
+      }
+    });
+  });
+
+  // Going back to desktop with everything closed: re-open the first level
+  desktop.addEventListener('change', () => {
+    if (desktop.matches && active === -1) {
+      active = 0;
+      render(false);
+    }
+  });
+
+  render(false);
+
+  // Scroll intro
+  if (!reduceMotion) {
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: section, start: 'top 70%', once: true },
+      defaults: { ease: 'power3.out' },
+    });
+    tl.from(section.querySelectorAll('.intro > *'), { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1 })
+      .from(buttons, { x: -24, autoAlpha: 0, duration: 0.35, stagger: 0.07, ease: 'steps(4)' }, '-=0.2')
+      .from(section.querySelector('.panel:not([hidden])'), { scaleY: 0.02, filter: 'brightness(4)', duration: 0.45, ease: 'expo.out', clearProps: 'filter,transform' }, '-=0.2');
+  }
+</script>
