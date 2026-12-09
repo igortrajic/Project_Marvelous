@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<Base
+  title="Marvelous · Press start"
+  description="Swiss digital studio in Vevey: websites, apps and content, designed, built and looked after by one crew."
+>
+  <Header />
+  <main id="main">
+    <Hero />
+
+    <!-- Next stage: services as a level select. Temporary placeholder. -->
+    <section id="level-select" class="next-stage" aria-label="Next stage">
+      <p class="hud">Level 01 · Services</p>
+      <p class="loading">Loading next stage<span aria-hidden="true">...</span></p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .next-stage {
+    min-height: 60vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border-top: 1px dashed var(--ink-3);
+  }
+  .loading {
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    color: var(--amber);
+  }
+</style>

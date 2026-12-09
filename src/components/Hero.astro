@@ -1,0 +1,252 @@
+---
+// Title screen. The scoreboard numbers are PLACEHOLDERS: replace them with the agency's real figures.
+const scores = [
+  { label: 'Projects shipped', value: 120 },
+  { label: 'Years in the game', value: 10 },
+  { label: 'Happy clients', value: 60 },
+];
+const pad = (n: number) => String(n).padStart(4, '0');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="horizon"></div>
+    <div class="floor"></div>
+  </div>
+
+  <div class="hero-inner">
+    <p class="hud kicker">Digital studio <span aria-hidden="true">·</span> Vevey, Switzerland</p>
+
+    <h1 id="hero-title" class="title">
+      We build <em>marvelous</em> digital worlds.
+    </h1>
+
+    <p class="sub">
+      Websites, apps and content. Planned, designed, built and looked after by one crew on the shores
+      of Lake Geneva.
+    </p>
+
+    <a class="press-start" href="#level-select">
+      <span class="arrow" aria-hidden="true">▸</span>
+      <span>Press start</span>
+      <span class="press-start-hint">Choose your level</span>
+    </a>
+  </div>
+
+  <dl class="scoreboard">
+    {scores.map((s) => (
+      <div class="score">
+        <dt class="hud">{s.label}</dt>
+        <dd data-count={s.value}>{pad(s.value)}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: calc(var(--header-h) + 2rem) var(--gutter) 1.5rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Background: glowing horizon + moving grid floor */
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .horizon {
+    position: absolute;
+    left: 50%;
+    bottom: 34%;
+    width: min(70rem, 140vw);
+    aspect-ratio: 3 / 1;
+    translate: -50% 50%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgb(255 171 5 / 0.28), rgb(255 171 5 / 0.06) 45%, transparent 70%);
+  }
+  .floor {
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: 0;
+    height: 36%;
+    background-image:
+      linear-gradient(rgb(255 171 5 / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 171 5 / 0.5) 1px, transparent 1px);
+    background-size: 64px 64px;
+    transform: perspective(320px) rotateX(58deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to bottom, transparent, #000 55%);
+    opacity: 0.35;
+    animation: floor-run 2.4s linear infinite;
+  }
+  @keyframes floor-run {
+    to { background-position: 0 64px; }
+  }
+
+  .hero-inner {
+    align-self: center;
+    justify-self: center;
+    max-width: 62rem;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+  :global(.js) .hero-inner {
+    visibility: hidden; /* revealed by the intro animation */
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--amber);
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--step-hero);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .title em {
+    color: var(--amber);
+    text-shadow: var(--glow);
+  }
+
+  .sub {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .press-start {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 1rem 1.4rem;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.8rem, 0.7rem + 0.4vw, 1rem);
+    color: var(--amber);
+    text-decoration: none;
+    text-shadow: var(--glow);
+    border: 2px solid currentColor;
+    box-shadow: var(--glow), inset 0 0 1em rgb(255 171 5 / 0.15);
+    transition: background 0.15s, color 0.15s;
+  }
+  .press-start .arrow {
+    animation: blink 1s steps(1) infinite;
+  }
+  .press-start-hint {
+    grid-column: 2;
+    margin-top: 0.5rem;
+    font-family: var(--font-hud);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: none;
+    color: var(--muted);
+  }
+  .press-start:hover,
+  .press-start:focus-visible {
+    background: var(--amber);
+    color: var(--ink);
+    text-shadow: none;
+  }
+  .press-start:hover .press-start-hint,
+  .press-start:focus-visible .press-start-hint {
+    color: var(--ink);
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* Scoreboard */
+  .scoreboard {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 2rem 0 0;
+  }
+  .score {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+  }
+  .score dt {
+    font-size: 0.7rem;
+  }
+  .score dd {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+    color: var(--amber-soft);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<script>
+  import { gsap, SplitText, reduceMotion } from '../scripts/motion';
+
+  const inner = document.querySelector<HTMLElement>('.hero-inner')!;
+  const counters = document.querySelectorAll<HTMLElement>('.score dd[data-count]');
+  const pad = (n: number) => String(Math.round(n)).padStart(4, '0');
+
+  if (reduceMotion) {
+    inner.style.visibility = 'visible';
+  } else {
+    document.fonts.ready.then(() => {
+      const title = inner.querySelector('.title')!;
+      const split = SplitText.create(title, { type: 'words,chars' });
+      const em = title.querySelector('em');
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      gsap.set(inner, { visibility: 'visible' });
+
+      tl
+        // CRT power-on: a thin bright line opens into the screen
+        .from(inner, { scaleY: 0.01, scaleX: 0.4, filter: 'brightness(4)', duration: 0.45, ease: 'expo.out' })
+        .from('.kicker', { autoAlpha: 0, duration: 0.01 })
+        // Title "loads" letter by letter, in hard steps like old hardware
+        .from(split.chars, { autoAlpha: 0, duration: 0.01, stagger: 0.03, ease: 'none' }, '+=0.1')
+        // The highlighted word flickers on like a neon tube
+        .to(em, { keyframes: { opacity: [0.2, 1, 0.3, 1, 0.6, 1] }, duration: 0.5, ease: 'none' })
+        .from('.sub', { autoAlpha: 0, y: 12, duration: 0.5 }, '-=0.2')
+        .from('.press-start', { autoAlpha: 0, scale: 0.8, duration: 0.4, ease: 'back.out(3)' }, '-=0.2')
+        .from('.score', { autoAlpha: 0, y: 16, stagger: 0.08, duration: 0.4 }, '<');
+
+      // Score counters roll up
+      counters.forEach((el) => {
+        const obj = { n: 0 };
+        tl.to(obj, {
+          n: Number(el.dataset.count),
+          duration: 1.4,
+          ease: 'power2.out',
+          onUpdate: () => (el.textContent = pad(obj.n)),
+        }, '<');
+      });
+
+      // On scroll the title screen drifts away
+      gsap.to(inner, {
+        yPercent: -15,
+        opacity: 0.2,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      });
+    });
+  }
+</script>
