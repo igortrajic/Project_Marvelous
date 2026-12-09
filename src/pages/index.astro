@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import Projects from '../components/Projects.astro';
 import Articles from '../components/Articles.astro';
+import Clients from '../components/Clients.astro';
 ---
 
 <Base
@@ -21,9 +22,11 @@ import Articles from '../components/Articles.astro';
 
     <Articles />
 
-    <!-- Next stage: clients as a hall of fame. Temporary placeholder. -->
-    <section id="clients" class="next-stage" aria-label="Next stage">
-      <p class="hud">World 04 · Hall of fame</p>
+    <Clients />
+
+    <!-- Next stage: the "Continue?" call to action. Temporary placeholder. -->
+    <section id="continue" class="next-stage" aria-label="Next stage">
+      <p class="hud">World 05 · Continue?</p>
       <p class="loading">Loading next stage<span aria-hidden="true">...</span></p>
     </section>
   </main>

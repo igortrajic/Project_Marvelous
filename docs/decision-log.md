@@ -18,6 +18,8 @@
 
 **Articles = patch notes.** In games, patch notes are where the studio says what's new, which is exactly what an agency blog does. So the latest articles print into a terminal like a changelog, each with a version number, a category and the read time. The newest one is bigger with a short summary, so the page still shows which article matters most.
 
+**Clients = hall of fame.** In arcades, the hall of fame lists the best players, so here it lists the clients who trusted the agency. Their names scroll in two rows in opposite directions: big serif names for the well-known brands, smaller caps for the project clients. I used names as text instead of logos, so the section stays consistent with the site's style, and I added a Pause button because moving content should always be stoppable.
+
 **Accessible from the start.** Animations can be turned off by the visitor's system setting, and everything works with a keyboard. A fun site shouldn't exclude anyone.
 
 **Fun, but measured.** A playful site must not be a slow one, so I tested it with Lighthouse instead of guessing, and fixed what it found: fewer fonts, smaller page structure, and animations that don't hide content from screen readers.
