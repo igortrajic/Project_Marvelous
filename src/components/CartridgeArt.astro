@@ -1,0 +1,116 @@
+---
+// Pixel "label art" for a cartridge, generated at build time from a pattern name.
+// The grid is 24 x 16 cells. Each cell gets a color key (bg, a, b, c, d),
+// then runs of the same color are merged into one <rect> to keep the HTML small.
+import type { ArtPattern, Project } from '../data/projects';
+
+interface Props {
+  pattern: ArtPattern;
+  colors: Project['art']['colors'];
+}
+const { pattern, colors } = Astro.props;
+
+const W = 24;
+const H = 16;
+type Key = keyof Project['art']['colors'];
+
+// Is cell (x, y) on the line from a to b? Used to draw thin pixel lines.
+function nearSegment(x: number, y: number, [ax, ay]: [number, number], [bx, by]: [number, number]) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+  return Math.hypot(x - (ax + t * dx), y - (ay + t * dy)) < 0.55;
+}
+
+const painters: Record<ArtPattern, (x: number, y: number) => Key> = {
+  // Opera: red curtains, a spotlight beam and a wooden stage
+  curtain(x, y) {
+    if (y >= 13) return 'd';
+    const drape = Math.round(2 * Math.sin((y / 13) * Math.PI));
+    if (x < 6 - drape || x > 17 + drape) return x % 2 === 0 ? 'a' : 'b';
+    if (y < 2) return 'a';
+    if (Math.abs(x - 11.5) < 1 + y * 0.35) return 'c';
+    return 'bg';
+  },
+  // Animalia: a big paw print on a dotted background
+  paw(x, y) {
+    const inEllipse = (cx: number, cy: number, rx: number, ry: number) =>
+      ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+    if (inEllipse(11.5, 11.5, 4.2, 3)) return 'a';
+    for (const [cx, cy] of [[5.5, 7], [9.5, 4], [14, 4], [18, 7]]) {
+      if (inEllipse(cx, cy, 1.3, 1.6)) return 'a';
+    }
+    if ((x + y * 3) % 7 === 0) return 'c';
+    return 'bg';
+  },
+  // Explore Vevey: sunset, snowy mountains and the lake
+  mountains(x, y) {
+    if (y >= 12) return (x + y) % 5 === 0 ? 'b' : 'd';
+    if ((x - 18) ** 2 + (y - 4) ** 2 <= 5) return 'c';
+    const peaks: [number, number][] = [[5, 7], [12, 10], [19, 6]];
+    const height = Math.max(...peaks.map(([px, ph]) => ph - Math.abs(x - px)));
+    const top = 12 - height;
+    if (y >= top) return y < top + 2 ? 'b' : 'a';
+    return 'bg';
+  },
+  // Ardentis: a heartbeat line on a monitor grid, with a medical cross
+  pulse(x, y) {
+    const points: [number, number][] = [[0, 9], [7, 9], [9, 3], [11, 14], [13, 6], [15, 9], [23, 9]];
+    for (let i = 1; i < points.length; i++) {
+      if (nearSegment(x, y, points[i - 1], points[i])) return 'a';
+    }
+    if ((x === 20 && y >= 1 && y <= 5) || (y === 3 && x >= 18 && x <= 22)) return 'c';
+    if (x % 4 === 0 || y % 4 === 0) return 'b';
+    return 'bg';
+  },
+  // Aligro: stacked crates in a warehouse
+  crates(x, y) {
+    if (y === 15) return 'b';
+    const boxes: [number, number, number][] = [[2, 9, 6], [9, 9, 6], [16, 9, 6], [5, 3, 6], [12, 3, 6]];
+    for (const [bx, by, s] of boxes) {
+      if (x >= bx && x < bx + s && y >= by && y < by + s) {
+        const edge = x === bx || x === bx + s - 1 || y === by || y === by + s - 1;
+        if (edge) return 'a';
+        return x - bx === y - by ? 'd' : 'c';
+      }
+    }
+    return 'bg';
+  },
+  // Lavey Baths: warm water waves with rising steam
+  waves(x, y) {
+    const surface = 8 + Math.round(Math.sin(x / 2));
+    if (y === surface) return 'b';
+    if (y > surface) return (x + y * 2) % 6 === 0 ? 'b' : 'a';
+    for (const sx of [5, 12, 19]) {
+      const wiggle = Math.round(Math.sin(y * 1.3 + sx));
+      if (x === sx + wiggle && y >= 1 && y <= 6 && y % 2 === 1) return 'c';
+    }
+    if (x === 21 && y === 1) return 'd';
+    return 'bg';
+  },
+};
+
+const paint = painters[pattern];
+const rects: { x: number; y: number; w: number; key: Key }[] = [];
+for (let y = 0; y < H; y++) {
+  let x = 0;
+  while (x < W) {
+    const key = paint(x, y);
+    let w = 1;
+    while (x + w < W && paint(x + w, y) === key) w++;
+    if (key !== 'bg') rects.push({ x, y, w, key });
+    x += w;
+  }
+}
+
+// One <img> with the SVG inside a data URL, instead of ~140 <rect> elements per cartridge
+// in the page: the browser's page structure (DOM) stays small.
+const svg =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">` +
+  `<rect width="${W}" height="${H}" fill="${colors.bg}"/>` +
+  rects.map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="1" fill="${colors[r.key]}"/>`).join('') +
+  `</svg>`;
+const src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+---
+
+<img class="art" src={src} width={W * 10} height={H * 10} alt="" decoding="async" />

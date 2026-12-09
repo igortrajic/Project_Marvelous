@@ -1,0 +1,504 @@
+---
+// "Cartridges": the projects on a sideways shelf.
+// Native horizontal scroll with snapping (swipe, trackpad, keyboard), plus
+// prev/next buttons, a counter, mouse drag and a 3D tilt on hover (added by JS).
+import { projects } from '../data/projects';
+import CartridgeArt from './CartridgeArt.astro';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="projects" class="projects" aria-labelledby="projects-title">
+  <header class="intro">
+    <div class="intro-text">
+      <p class="hud kicker">World 02 <span aria-hidden="true">·</span> Projects</p>
+      <h2 id="projects-title">Pick a cartridge. <em>Press play.</em></h2>
+    </div>
+
+    <div class="controls">
+      <p class="counter" aria-hidden="true">
+        <span class="counter-current">01</span> / {pad(projects.length)}
+      </p>
+      <button class="nav-btn prev" aria-label="Previous projects" aria-controls="shelf">◀</button>
+      <button class="nav-btn next" aria-label="Next projects" aria-controls="shelf">▶</button>
+    </div>
+  </header>
+
+  <div id="shelf" class="shelf" tabindex="0" role="region" aria-label="Projects, scroll sideways">
+    <ul class="track">
+      {projects.map((p, i) => (
+        <li class="slot">
+          <article class="cartridge">
+            <span class="brand" aria-hidden="true">Marvelous</span>
+            <div class="label">
+              <div class="label-art">
+                {p.image ? (
+                  <img src={p.image} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <CartridgeArt pattern={p.art.pattern} colors={p.art.colors} />
+                )}
+                <span class="no" aria-hidden="true">No.{pad(i + 1)}</span>
+              </div>
+              <p class="tag">{p.tag}</p>
+              <h3 class="client">
+                <a href={p.href}>{p.client}</a>
+              </h3>
+            </div>
+            <p class="blurb">{p.blurb}</p>
+            <div class="ridges" aria-hidden="true">
+              <span class="play">▸ Press to play</span>
+            </div>
+          </article>
+        </li>
+      ))}
+
+      <li class="slot">
+        <article class="cartridge more">
+          <span class="brand" aria-hidden="true">Marvelous</span>
+          <div class="more-body">
+            <span class="more-plus" aria-hidden="true">+</span>
+            <h3 class="client">
+              <a href="#">See all our projects</a>
+            </h3>
+            <p class="blurb">More games in the library.</p>
+          </div>
+          <div class="ridges" aria-hidden="true">
+            <span class="play">▸ Open library</span>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projects {
+    --container: 82rem;
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .intro {
+    max-width: var(--container);
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+    padding-inline: var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .intro-text {
+    display: grid;
+    gap: 1rem;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--amber);
+  }
+  .intro h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.5rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .intro em {
+    color: var(--amber);
+    text-shadow: var(--glow);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .counter {
+    margin: 0 0.75rem 0 0;
+    font-family: var(--font-pixel);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .counter-current {
+    display: inline-block;
+    color: var(--amber);
+  }
+  .nav-btn {
+    width: 2.75rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    color: var(--amber);
+    background: var(--ink-2);
+    border: 2px solid var(--ink-3);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, opacity 0.15s;
+  }
+  .nav-btn:hover:not(:disabled) {
+    border-color: var(--amber);
+  }
+  .nav-btn:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* ---------- Shelf ---------- */
+  .shelf {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--amber) transparent;
+    /* align the first cartridge with the page content, let the rest bleed to the edge */
+    --edge: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+    scroll-padding-inline: var(--edge);
+  }
+  .shelf:focus-visible {
+    outline-offset: -2px;
+  }
+  .shelf.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  .track {
+    list-style: none;
+    margin: 0;
+    padding: 1.5rem var(--edge) 2rem;
+    display: flex;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    width: max-content;
+  }
+  .slot {
+    width: clamp(15rem, 72vw, 19rem);
+    scroll-snap-align: start;
+    perspective: 900px;
+  }
+
+  /* ---------- Cartridge ---------- */
+  .cartridge {
+    --rx: 0deg;
+    --ry: 0deg;
+    --lift: 0px;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.9rem 0;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.05), transparent 30%),
+      var(--plastic);
+    border: 1px solid var(--plastic-hi);
+    border-radius: 0.9rem 0.9rem 0.35rem 0.35rem;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.06),
+      0 1.25rem 2rem -1rem rgb(0 0 0 / 0.8);
+    transform: translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.25s ease-out, box-shadow 0.25s;
+    transform-style: preserve-3d;
+  }
+  /* Grip notch at the top, like a real cartridge */
+  .cartridge::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: 30%;
+    height: 0.45rem;
+    translate: -50% 0;
+    background: var(--ink);
+    border: 1px solid var(--plastic-hi);
+    border-top: 0;
+    border-radius: 0 0 0.3rem 0.3rem;
+  }
+  /* Shine that follows the mouse (position set by JS) */
+  .cartridge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.12), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .brand {
+    align-self: center;
+    margin: 0.35rem 0 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--plastic-hi);
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.5), 0 -1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  /* The printed label (sticker) */
+  .label {
+    padding: 0.5rem 0.5rem 0.75rem;
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 0.3rem;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+  .label-art {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 0.15rem;
+    background: var(--ink);
+  }
+  .label-art :global(.art),
+  .label-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .no {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    padding: 0.2rem 0.3rem;
+    font-family: var(--font-pixel);
+    font-size: 0.5rem;
+    color: var(--cream);
+    background: rgb(27 27 27 / 0.75);
+  }
+  .tag {
+    margin: 0.65rem 0 0.15rem;
+    font-family: var(--font-hud);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .client {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.05;
+  }
+  /* The whole cartridge is clickable: the link's hit area covers the card */
+  .client a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .client a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 0.9rem 0.9rem 0.35rem 0.35rem;
+  }
+  .client a:focus-visible {
+    outline: none;
+  }
+  .cartridge:has(a:focus-visible) {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+  }
+
+  .blurb {
+    flex: 1;
+    margin: 0.9rem 0.15rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Grip ridges at the bottom; the "Press to play" prompt lights up there */
+  .ridges {
+    position: relative;
+    height: 2.5rem;
+    margin-inline: -0.9rem;
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(90deg, var(--plastic-hi) 0 2px, transparent 2px 9px);
+    border-top: 1px solid var(--plastic-hi);
+    border-radius: 0 0 0.35rem 0.35rem;
+  }
+  .play {
+    padding: 0.3rem 0.5rem;
+    font-family: var(--font-pixel);
+    font-size: 0.55rem;
+    color: var(--amber);
+    background: var(--plastic);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  /* Hover / focus: lift, shine, prompt */
+  .cartridge:hover,
+  .cartridge:has(a:focus-visible) {
+    --lift: -10px;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.06),
+      0 2rem 2.5rem -1rem rgb(0 0 0 / 0.9),
+      0 0 0 1px rgb(255 171 5 / 0.35);
+  }
+  .cartridge:hover::after {
+    opacity: 1;
+  }
+  .cartridge:hover .play,
+  .cartridge:has(a:focus-visible) .play {
+    opacity: 1;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0.3; }
+  }
+
+  /* "See all" cartridge */
+  .more {
+    background: transparent;
+    border: 2px dashed var(--plastic-hi);
+    box-shadow: none;
+  }
+  .more::before {
+    display: none;
+  }
+  .more-body {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 2rem 0.5rem;
+  }
+  .more-plus {
+    font-family: var(--font-pixel);
+    font-size: 2.5rem;
+    color: var(--amber);
+    text-shadow: var(--glow);
+  }
+  .more .client {
+    color: var(--cream);
+  }
+  .more .blurb {
+    flex: 0;
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cartridge {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from '../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('.projects')!;
+  const shelf = section.querySelector<HTMLElement>('.shelf')!;
+  const slots = [...shelf.querySelectorAll<HTMLElement>('.slot')];
+  const prev = section.querySelector<HTMLButtonElement>('.prev')!;
+  const next = section.querySelector<HTMLButtonElement>('.next')!;
+  const current = section.querySelector<HTMLElement>('.counter-current')!;
+  const projectCount = slots.length - 1; // the last slot is "See all"
+  const behavior: ScrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+  const step = () => slots[1].offsetLeft - slots[0].offsetLeft;
+
+  // ---------- Prev / next buttons ----------
+  prev.addEventListener('click', () => shelf.scrollBy({ left: -step(), behavior }));
+  next.addEventListener('click', () => shelf.scrollBy({ left: step(), behavior }));
+
+  // ---------- Counter + button states, updated while scrolling ----------
+  let shown = 1;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const max = shelf.scrollWidth - shelf.clientWidth;
+    prev.disabled = shelf.scrollLeft <= 2;
+    next.disabled = shelf.scrollLeft >= max - 2;
+
+    const index = Math.min(Math.round(shelf.scrollLeft / step()) + 1, projectCount);
+    if (index !== shown) {
+      shown = index;
+      current.textContent = String(index).padStart(2, '0');
+      if (!reduceMotion) gsap.fromTo(current, { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.2, ease: 'steps(3)' });
+    }
+  }
+  shelf.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+
+  // ---------- Mouse drag (touch and trackpads already scroll natively) ----------
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let dragged = false;
+  shelf.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    dragStartX = e.clientX;
+    dragStartScroll = shelf.scrollLeft;
+    dragged = false;
+    const move = (ev: PointerEvent) => {
+      const dx = ev.clientX - dragStartX;
+      if (!dragged && Math.abs(dx) > 5) {
+        dragged = true;
+        shelf.classList.add('is-dragging');
+      }
+      if (dragged) shelf.scrollLeft = dragStartScroll - dx;
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      if (dragged) {
+        // Re-enable snapping, then settle on the nearest cartridge
+        const target = Math.round(shelf.scrollLeft / step()) * step();
+        shelf.classList.remove('is-dragging');
+        shelf.scrollTo({ left: target, behavior });
+      }
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  // A drag must not count as a click on the cartridge link
+  shelf.addEventListener('click', (e) => {
+    if (dragged) {
+      e.preventDefault();
+      dragged = false;
+    }
+  }, true);
+  shelf.addEventListener('dragstart', (e) => e.preventDefault());
+
+  if (!reduceMotion) {
+    // ---------- 3D tilt toward the mouse ----------
+    if (window.matchMedia('(pointer: fine)').matches) {
+      section.querySelectorAll<HTMLElement>('.cartridge').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          if (shelf.classList.contains('is-dragging')) return;
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--ry', `${(px - 0.5) * 14}deg`);
+          card.style.setProperty('--rx', `${(0.5 - py) * 10}deg`);
+          card.style.setProperty('--mx', `${px * 100}%`);
+          card.style.setProperty('--my', `${py * 100}%`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    }
+
+    // ---------- Scroll-in: cartridges slide into the shelf one by one ----------
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 70%', once: true } })
+      .from(section.querySelectorAll('.intro-text > *, .controls'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' })
+      .from(slots, { x: 80, opacity: 0, duration: 0.4, stagger: 0.08, ease: 'steps(5)' }, '-=0.3');
+  }
+</script>
