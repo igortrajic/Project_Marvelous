@@ -37,9 +37,11 @@ const { title, description } = Astro.props;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <p class="toast" role="status"></p>
     <script>
       import '../scripts/motion';
       import '../scripts/fx';
+      import '../scripts/konami';
     </script>
   </body>
 </html>

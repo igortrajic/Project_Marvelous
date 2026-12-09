@@ -32,3 +32,18 @@
   --header-h: 4rem;
   --radius: 4px;
 }
+
+/* Secret palette (Konami code): an old green phosphor monitor.
+   Same tokens, new values, so every section follows. Contrast checked (WCAG AA). */
+:root.palette-secret {
+  --ink: #040b06;
+  --ink-2: #0a160d;
+  --ink-3: #1d3a25;
+  --amber: #39ff6a;
+  --amber-soft: #a8ffbe;
+  --cream: #d6ffe0;
+  --muted: #86c494;
+  --ink-soft: #2c5a37;
+  --plastic: #10241a;
+  --plastic-hi: #1a3a26;
+}

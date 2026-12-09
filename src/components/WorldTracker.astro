@@ -25,6 +25,9 @@ const first = worlds[0];
   .world {
     position: relative;
     z-index: 2;
+    /* Hidden touch trigger for the secret palette (5 quick taps): no text selection, no double-tap zoom */
+    user-select: none;
+    touch-action: manipulation;
     margin: 0 auto 0 1.25rem;
     display: flex;
     gap: 0.6rem;

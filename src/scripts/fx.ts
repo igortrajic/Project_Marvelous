@@ -22,10 +22,18 @@ interface Particle {
   spin: number; // coin rotation phase
 }
 
-const css = getComputedStyle(document.documentElement);
-const AMBER = css.getPropertyValue('--amber').trim() || '#ffab05';
-const AMBER_SOFT = css.getPropertyValue('--amber-soft').trim() || '#ffd480';
-const INK = css.getPropertyValue('--ink').trim() || '#1b1b1b';
+// Colors come from the tokens, re-read when the secret palette is toggled
+let AMBER = '';
+let AMBER_SOFT = '';
+let INK = '';
+function readColors() {
+  const css = getComputedStyle(document.documentElement);
+  AMBER = css.getPropertyValue('--amber').trim();
+  AMBER_SOFT = css.getPropertyValue('--amber-soft').trim();
+  INK = css.getPropertyValue('--ink').trim();
+}
+readColors();
+document.addEventListener('palettechange', readColors);
 
 let canvas: HTMLCanvasElement | null = null;
 let ctx: CanvasRenderingContext2D | null = null;

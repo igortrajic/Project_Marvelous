@@ -107,6 +107,41 @@ a {
   pointer-events: none;
 }
 
+/* Full-screen static when the palette switches (Konami code) */
+.screen-static {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+}
+
+/* Small pixel message (e.g. "Secret palette unlocked!"). Always in the page so screen readers announce it */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 101;
+  max-width: calc(100% - 2rem);
+  padding: 0.9rem 1.1rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--amber);
+  background: var(--ink);
+  border: 2px solid var(--amber);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--amber) 35%, transparent), var(--glow);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.2s steps(3), transform 0.2s steps(3);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 /* TV static drawn over a screen while it changes channel */
 .tv-static {
   position: absolute;

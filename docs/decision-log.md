@@ -35,3 +35,5 @@
 **Effects that stay in the background.** The pixel trail, coins and TV static are short and never block anything. They're turned off for people who ask their system for less motion, and the trail is only for mouse users. The "Let's chat" coins pop up and then rain down the screen, because the button sits at the top and coins flying upward would be gone instantly.
 
 **Small effects now, mini-game at the end.** I'll add three small effects that fit the theme: a pixel cursor trail, a coin burst on the contact button, and TV static between levels. A secret mini-game is planned for the end, only if there's time, so it never puts the main page at risk.
+
+**A Konami code that unlocks a secret palette.** Typing ↑↑↓↓←→←→BA (or tapping the world label 5 times on a phone) turns the site into an old green phosphor monitor, and the same code switches back. I chose a palette switch because it's a real reward for curious visitors but can't break anything: it only changes the color tokens, and it passes the same contrast checks as the main palette.
