@@ -100,7 +100,7 @@ const pad = (n: number) => String(n).padStart(4, '0');
     gap: 1.5rem;
   }
   :global(.js) .hero-inner {
-    visibility: hidden; /* revealed by the intro animation */
+    opacity: 0; /* revealed by the intro animation (opacity keeps it readable for screen readers) */
   }
 
   .kicker {
@@ -202,12 +202,15 @@ const pad = (n: number) => String(n).padStart(4, '0');
 <script>
   import { gsap, SplitText, reduceMotion } from '../scripts/motion';
 
-  const inner = document.querySelector<HTMLElement>('.hero-inner')!;
-  const counters = document.querySelectorAll<HTMLElement>('.score dd[data-count]');
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const inner = hero.querySelector<HTMLElement>('.hero-inner')!;
+  // Always search inside the hero: other sections use the same class names (e.g. .kicker)
+  const $ = (sel: string) => hero.querySelectorAll(sel);
+  const counters = hero.querySelectorAll<HTMLElement>('.score dd[data-count]');
   const pad = (n: number) => String(Math.round(n)).padStart(4, '0');
 
   if (reduceMotion) {
-    inner.style.visibility = 'visible';
+    inner.style.opacity = '1';
   } else {
     document.fonts.ready.then(() => {
       const title = inner.querySelector('.title')!;
@@ -215,19 +218,19 @@ const pad = (n: number) => String(n).padStart(4, '0');
       const em = title.querySelector('em');
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      gsap.set(inner, { visibility: 'visible' });
+      gsap.set(inner, { opacity: 1 });
 
       tl
         // CRT power-on: a thin bright line opens into the screen
         .from(inner, { scaleY: 0.01, scaleX: 0.4, filter: 'brightness(4)', duration: 0.45, ease: 'expo.out' })
-        .from('.kicker', { autoAlpha: 0, duration: 0.01 })
+        .from($('.kicker'), { opacity: 0, duration: 0.01 })
         // Title "loads" letter by letter, in hard steps like old hardware
-        .from(split.chars, { autoAlpha: 0, duration: 0.01, stagger: 0.03, ease: 'none' }, '+=0.1')
+        .from(split.chars, { opacity: 0, duration: 0.01, stagger: 0.03, ease: 'none' }, '+=0.1')
         // The highlighted word flickers on like a neon tube
         .to(em, { keyframes: { opacity: [0.2, 1, 0.3, 1, 0.6, 1] }, duration: 0.5, ease: 'none' })
-        .from('.sub', { autoAlpha: 0, y: 12, duration: 0.5 }, '-=0.2')
-        .from('.press-start', { autoAlpha: 0, scale: 0.8, duration: 0.4, ease: 'back.out(3)' }, '-=0.2')
-        .from('.score', { autoAlpha: 0, y: 16, stagger: 0.08, duration: 0.4 }, '<');
+        .from($('.sub'), { opacity: 0, y: 12, duration: 0.5 }, '-=0.2')
+        .from($('.press-start'), { opacity: 0, scale: 0.8, duration: 0.4, ease: 'back.out(3)' }, '-=0.2')
+        .from($('.score'), { opacity: 0, y: 16, stagger: 0.08, duration: 0.4 }, '<');
 
       // Score counters roll up
       counters.forEach((el) => {

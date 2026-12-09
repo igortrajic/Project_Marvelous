@@ -1,10 +1,9 @@
 ---
-import '@fontsource/dm-serif-display/400.css';
-import '@fontsource/dm-serif-display/400-italic.css';
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/press-start-2p';
+import '../styles/fonts.css';
 import '../styles/global.css';
+// The hero headline uses these two fonts: preload them so the first screen renders sooner.
+import serifNormal from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url';
+import serifItalic from '@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2?url';
 
 interface Props {
   title: string;
@@ -21,6 +20,8 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1b1b1b" />
     <title>{title}</title>
+    <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifItalic} as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

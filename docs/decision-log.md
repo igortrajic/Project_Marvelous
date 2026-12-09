@@ -14,7 +14,11 @@
 
 **Services = level select.** Going from first idea to maintenance is a real progression, so levels fit naturally. Each level shows the problem it defeats (the "boss") and what the client gets (the "loot"). That explains each service in a fun but clear way.
 
+**Projects = cartridges on a shelf.** Each project is a game cartridge you pick from a sideways shelf, so browsing the work feels like choosing a game. I chose a normal swipe shelf instead of a "scroll down to move sideways" effect because it's easier to use, works the same on phones, and was safer for the deadline. Each cartridge gets pixel art that hints at the client (a stage for the opera, mountains for Vevey…).
+
 **Accessible from the start.** Animations can be turned off by the visitor's system setting, and everything works with a keyboard. A fun site shouldn't exclude anyone.
+
+**Fun, but measured.** A playful site must not be a slow one, so I tested it with Lighthouse instead of guessing, and fixed what it found: fewer fonts, smaller page structure, and animations that don't hide content from screen readers.
 
 **Effects that stay in the background.** The pixel trail, coins and TV static are short and never block anything. They're turned off for people who ask their system for less motion, and the trail is only for mouse users. The "Let's chat" coins pop up and then rain down the screen, because the button sits at the top and coins flying upward would be gone instantly.
 

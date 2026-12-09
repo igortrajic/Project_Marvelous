@@ -523,8 +523,8 @@ const total = pad(services.length);
       scrollTrigger: { trigger: section, start: 'top 70%', once: true },
       defaults: { ease: 'power3.out' },
     });
-    tl.from(section.querySelectorAll('.intro > *'), { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1 })
-      .from(buttons, { x: -24, autoAlpha: 0, duration: 0.35, stagger: 0.07, ease: 'steps(4)' }, '-=0.2')
+    tl.from(section.querySelectorAll('.intro > *'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.1 })
+      .from(buttons, { x: -24, opacity: 0, duration: 0.35, stagger: 0.07, ease: 'steps(4)' }, '-=0.2')
       .from(section.querySelector('.panel:not([hidden])'), { scaleY: 0.02, filter: 'brightness(4)', duration: 0.45, ease: 'expo.out', clearProps: 'filter,transform' }, '-=0.2');
   }
 </script>
