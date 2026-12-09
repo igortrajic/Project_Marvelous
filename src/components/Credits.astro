@@ -1,0 +1,243 @@
+---
+// "Credits": the footer, styled like the end credits of a game.
+// Each line is a role (small caps) and its value, like a film credit.
+import { contact } from '../data/contact';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="credits" aria-labelledby="credits-title">
+  <p class="thanks" aria-hidden="true">Thanks for playing</p>
+  <h2 id="credits-title" class="sr-only">Contact and information</h2>
+
+  <dl class="roll">
+    <div class="line">
+      <dt>Studio</dt>
+      <dd>{contact.studio}</dd>
+    </div>
+    <div class="line">
+      <dt>Headquarters</dt>
+      <dd>
+        <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+          {contact.address[0]}<br />{contact.address[1]}
+          <span class="sr-only">(opens a map in a new tab)</span>
+        </a>
+      </dd>
+    </div>
+    <div class="line">
+      <dt>Say hello</dt>
+      <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+    </div>
+    <div class="line">
+      <dt>Call</dt>
+      <dd><a href={contact.phoneHref}>{contact.phone}</a></dd>
+    </div>
+    <div class="line">
+      <dt>Follow</dt>
+      <dd>
+        <ul class="socials">
+          {contact.socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.label}<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+    <div class="line">
+      <dt>Language</dt>
+      <dd class="lang">
+        <a href="#" aria-current="true">English</a>
+        <span aria-hidden="true">/</span>
+        <a href="#" lang="fr">Français</a>
+      </dd>
+    </div>
+  </dl>
+
+  <a class="again" href="#main">
+    <span class="arrow" aria-hidden="true">▲</span> Play again
+    <span class="sr-only">(back to the top)</span>
+  </a>
+
+  <div class="bottom">
+    <p>© {year} {contact.studio}</p>
+    <ul class="legal">
+      {contact.legal.map((l) => (
+        <li><a href={l.href}>{l.label}</a></li>
+      ))}
+    </ul>
+    <p>Made with <span class="star" aria-hidden="true">★</span><span class="sr-only">love</span> in Vevey</p>
+  </div>
+</footer>
+
+<style>
+  .credits {
+    display: grid;
+    justify-items: center;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding: clamp(4rem, 8vw, 6rem) var(--gutter) 2rem;
+    border-top: 1px solid var(--ink-3);
+  }
+
+  .thanks {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.8rem, 0.6rem + 1vw, 1.25rem);
+    color: var(--amber);
+    text-shadow: var(--glow);
+    text-align: center;
+  }
+
+  /* ---------- The credits roll ---------- */
+  .roll {
+    display: grid;
+    gap: 1.75rem;
+    width: 100%;
+    max-width: 44rem;
+    margin: 0;
+  }
+  .line {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    text-align: center;
+  }
+  .line dt {
+    font-family: var(--font-hud);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .line dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+    line-height: 1.25;
+  }
+  .line a {
+    color: var(--cream);
+    text-decoration: none;
+    background: linear-gradient(var(--amber), var(--amber)) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.25s, color 0.15s;
+  }
+  .line a:hover,
+  .line a:focus-visible {
+    color: var(--amber-soft);
+    background-size: 100% 2px;
+  }
+  .socials {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+  }
+  .lang {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .lang a[aria-current='true'] {
+    color: var(--amber);
+  }
+
+  /* Desktop: film-credit layout, role on the left, name on the right */
+  @media (min-width: 40rem) {
+    .line {
+      grid-template-columns: 1fr 1fr;
+      align-items: baseline;
+      column-gap: 2rem;
+    }
+    .line dt {
+      justify-self: end;
+      text-align: right;
+    }
+    .line dd {
+      justify-self: start;
+      text-align: left;
+    }
+    .socials,
+    .lang {
+      justify-content: start;
+    }
+  }
+
+  /* ---------- Play again ---------- */
+  .again {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.2rem;
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    color: var(--amber);
+    text-decoration: none;
+    border: 2px solid currentColor;
+    box-shadow: var(--glow);
+    transition: background 0.15s, color 0.15s;
+  }
+  .again:hover,
+  .again:focus-visible {
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .again:hover .arrow {
+    animation: bounce 0.5s steps(2) infinite;
+  }
+  @keyframes bounce {
+    50% { transform: translateY(-3px); }
+  }
+
+  /* ---------- Bottom bar ---------- */
+  .bottom {
+    width: 100%;
+    max-width: 82rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--ink-3);
+    font-family: var(--font-hud);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .bottom p {
+    margin: 0;
+  }
+  .legal {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+  }
+  .legal a {
+    color: var(--muted);
+  }
+  .legal a:hover,
+  .legal a:focus-visible {
+    color: var(--cream);
+  }
+  .star {
+    color: var(--amber);
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from '../scripts/motion';
+
+  if (!reduceMotion) {
+    const footer = document.querySelector<HTMLElement>('.credits')!;
+    // Credits roll up into place, one line after another
+    gsap.timeline({ scrollTrigger: { trigger: footer, start: 'top 75%', once: true } })
+      .from(footer.querySelector('.thanks'), { opacity: 0, duration: 0.01 })
+      .from(footer.querySelectorAll('.line, .again'), { y: 40, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' });
+  }
+</script>

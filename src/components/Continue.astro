@@ -1,4 +1,5 @@
 ---
+import { contact } from '../data/contact';
 // "Continue?" screen: the final call to action, like the countdown after a game over.
 // The countdown only runs while the section is on screen. It is decorative
 // (hidden from screen readers) and replaced by a static screen with reduced motion.
@@ -23,7 +24,7 @@ const BLOCKS = 10;
   <p class="sub">Your next project starts with one message. Tell us your idea, we'll take it from there.</p>
 
   <div class="actions">
-    <a class="yes" href="#">
+    <a class="yes" href={contact.contactPage}>
       <span class="coin" aria-hidden="true"></span>
       Yes, let's talk
     </a>

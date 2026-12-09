@@ -1,4 +1,5 @@
 ---
+import { contact } from '../data/contact';
 // Top HUD bar. On small screens the menu opens as a "PAUSED" screen.
 const links = [
   { label: 'The agency', href: '#' },
@@ -32,7 +33,7 @@ const links = [
         <span aria-hidden="true">/</span>
         <a href="#" lang="fr">FR</a>
       </div>
-      <a class="coin-btn" href="#">
+      <a class="coin-btn" href={contact.contactPage}>
         <span class="coin" aria-hidden="true"></span>
         Let's chat
       </a>

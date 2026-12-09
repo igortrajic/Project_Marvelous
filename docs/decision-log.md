@@ -22,6 +22,8 @@
 
 **Contact = "Continue?" screen.** The end of the page is the moment to ask for contact, and in games that's the "Continue?" countdown. It adds a little friendly urgency without pressure: when it reaches zero it says "Game over", then gives a free credit and starts again. The main button is "Yes, let's talk", the second is "No, back to the start", so the choice feels like part of the game.
 
+**Footer = end credits.** A game ends with credits, so the page does too: "Thanks for playing", then the agency's real address, email, phone and socials, laid out like film credits (role on the left, name on the right). "Play again" takes you back to the top. The contact buttons don't lead anywhere yet, because I may build a dedicated contact page later, like the agency has.
+
 **Accessible from the start.** Animations can be turned off by the visitor's system setting, and everything works with a keyboard. A fun site shouldn't exclude anyone.
 
 **Fun, but measured.** A playful site must not be a slow one, so I tested it with Lighthouse instead of guessing, and fixed what it found: fewer fonts, smaller page structure, and animations that don't hide content from screen readers.
