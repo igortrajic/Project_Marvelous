@@ -13,7 +13,7 @@
   --plastic: #2e2c29;      /* cartridge body */
   --plastic-hi: #3d3a36;   /* cartridge edges and ridges */
 
-  --glow: 0 0 0.4em rgb(255 171 5 / 0.55), 0 0 1.4em rgb(255 171 5 / 0.25);
+  --glow: 0 0 0.4em color-mix(in srgb, var(--amber) 55%, transparent), 0 0 1.4em color-mix(in srgb, var(--amber) 25%, transparent);
 
   /* Type */
   --font-display: 'DM Serif Display', Georgia, serif;

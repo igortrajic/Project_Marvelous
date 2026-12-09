@@ -225,8 +225,8 @@ const total = pad(services.length);
     padding: 1.25rem;
     background:
       repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px),
-      radial-gradient(ellipse at 30% 20%, #2b2720, var(--ink-2) 70%);
-    border: 1px solid rgb(255 171 5 / 0.35);
+      radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--amber) 8%, var(--ink-2)), var(--ink-2) 70%);
+    border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent);
     border-radius: 0.75rem;
     box-shadow: inset 0 0 3rem rgb(0 0 0 / 0.55);
   }
@@ -266,7 +266,7 @@ const total = pad(services.length);
     width: clamp(4rem, 3rem + 4vw, 7rem);
     height: auto;
     color: var(--amber);
-    filter: drop-shadow(0 0 0.35rem rgb(255 171 5 / 0.55));
+    filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--amber) 55%, transparent));
   }
   .clip {
     width: 100%;
@@ -335,7 +335,7 @@ const total = pad(services.length);
     font-family: var(--font-hud);
     font-size: 0.75rem;
     border: 1px dashed var(--ink-3);
-    background: rgb(27 27 27 / 0.6);
+    background: color-mix(in srgb, var(--ink) 60%, transparent);
   }
   .loot li::before {
     content: '+ ';
@@ -400,11 +400,11 @@ const total = pad(services.length);
     }
     .level-btn:hover {
       border-color: transparent;
-      background: rgb(255 171 5 / 0.05);
+      background: color-mix(in srgb, var(--amber) 5%, transparent);
     }
     .level.is-active .level-btn {
       border-color: transparent;
-      background: rgb(255 171 5 / 0.08);
+      background: color-mix(in srgb, var(--amber) 8%, transparent);
     }
 
     .panel {

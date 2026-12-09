@@ -94,7 +94,7 @@ a {
   margin: -14rem 0 0 -14rem;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgb(255 171 5 / 0.1), transparent 60%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--amber) 10%, transparent), transparent 60%);
 }
 
 /* Full-screen canvas for pixel effects (trail, coins), under the scanlines */

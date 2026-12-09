@@ -32,7 +32,7 @@ npm run build   # check + build must pass before "done" (CI runs the same)
 ## Code rules
 
 - Content goes in `src/data/`, not hard-coded in components, when a section has a list.
-- Use the tokens (`var(--amber)`), never raw colors in components.
+- Use the tokens (`var(--amber)`), never raw brand colors in components. For transparency use `color-mix(in srgb, var(--amber) 30%, transparent)`, so a palette change follows. Pure black/white for shadows, highlights and masks is fine.
 - Every animation checks `reduceMotion` from `src/scripts/motion.ts`. The page must work without JavaScript and with the keyboard.
 - Check current docs before using a library API.
 

@@ -66,7 +66,7 @@ const first = worlds[0];
   .progress-fill {
     height: 100%;
     background: var(--amber);
-    box-shadow: 0 0 6px rgb(255 171 5 / 0.6);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--amber) 60%, transparent);
     transform-origin: 0 50%;
     /* fallback: JS sets --progress (0 to 1) where scroll-driven animations aren't supported */
     transform: scaleX(var(--progress, 0));

@@ -267,7 +267,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-family: var(--font-pixel);
     font-size: 0.5rem;
     color: var(--cream);
-    background: rgb(27 27 27 / 0.75);
+    background: color-mix(in srgb, var(--ink) 75%, transparent);
   }
   .tag {
     margin: 0.65rem 0 0.15rem;
@@ -340,7 +340,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     box-shadow:
       inset 0 2px 0 rgb(255 255 255 / 0.06),
       0 2rem 2.5rem -1rem rgb(0 0 0 / 0.9),
-      0 0 0 1px rgb(255 171 5 / 0.35);
+      0 0 0 1px color-mix(in srgb, var(--amber) 35%, transparent);
   }
   .cartridge:hover::after {
     opacity: 1;
