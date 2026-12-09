@@ -20,6 +20,8 @@
 
 **Clients = hall of fame.** In arcades, the hall of fame lists the best players, so here it lists the clients who trusted the agency. Their names scroll in two rows in opposite directions: big serif names for the well-known brands, smaller caps for the project clients. I used names as text instead of logos, so the section stays consistent with the site's style, and I added a Pause button because moving content should always be stoppable.
 
+**Contact = "Continue?" screen.** The end of the page is the moment to ask for contact, and in games that's the "Continue?" countdown. It adds a little friendly urgency without pressure: when it reaches zero it says "Game over", then gives a free credit and starts again. The main button is "Yes, let's talk", the second is "No, back to the start", so the choice feels like part of the game.
+
 **Accessible from the start.** Animations can be turned off by the visitor's system setting, and everything works with a keyboard. A fun site shouldn't exclude anyone.
 
 **Fun, but measured.** A playful site must not be a slow one, so I tested it with Lighthouse instead of guessing, and fixed what it found: fewer fonts, smaller page structure, and animations that don't hide content from screen readers.

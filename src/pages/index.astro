@@ -6,6 +6,7 @@ import Services from '../components/Services.astro';
 import Projects from '../components/Projects.astro';
 import Articles from '../components/Articles.astro';
 import Clients from '../components/Clients.astro';
+import Continue from '../components/Continue.astro';
 ---
 
 <Base
@@ -24,9 +25,11 @@ import Clients from '../components/Clients.astro';
 
     <Clients />
 
-    <!-- Next stage: the "Continue?" call to action. Temporary placeholder. -->
-    <section id="continue" class="next-stage" aria-label="Next stage">
-      <p class="hud">World 05 · Continue?</p>
+    <Continue />
+
+    <!-- Next stage: credits (footer). Temporary placeholder. -->
+    <section id="credits" class="next-stage" aria-label="Next stage">
+      <p class="hud">Credits</p>
       <p class="loading">Loading next stage<span aria-hidden="true">...</span></p>
     </section>
   </main>
