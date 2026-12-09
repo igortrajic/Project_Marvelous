@@ -13,7 +13,7 @@ const links = [
 
 <header class="hud-bar">
   <a class="logo" href="/">
-    <span class="logo-badge" aria-hidden="true">P1</span>
+    <span class="logo-badge" aria-hidden="true">M</span>
     <span class="logo-word">Marvelous</span><span class="sr-only">, home</span>
   </a>
 
@@ -76,12 +76,18 @@ const links = [
     position: relative;
     z-index: 2;
   }
+  /* Square pixel "M" badge (same design as the favicon) */
   .logo-badge {
+    width: 2rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding-top: 0.15rem; /* the pixel font sits slightly high */
     font-family: var(--font-pixel);
-    font-size: 0.6rem;
-    padding: 0.35rem 0.4rem;
+    font-size: 1rem;
     background: var(--amber);
     color: var(--ink);
+    border-radius: 2px;
   }
   .logo-word {
     font-family: var(--font-display);
