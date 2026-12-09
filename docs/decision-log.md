@@ -16,6 +16,8 @@
 
 **Projects = cartridges on a shelf.** Each project is a game cartridge you pick from a sideways shelf, so browsing the work feels like choosing a game. I chose a normal swipe shelf instead of a "scroll down to move sideways" effect because it's easier to use, works the same on phones, and was safer for the deadline. Each cartridge gets pixel art that hints at the client (a stage for the opera, mountains for Vevey…).
 
+**Articles = patch notes.** In games, patch notes are where the studio says what's new, which is exactly what an agency blog does. So the latest articles print into a terminal like a changelog, each with a version number, a category and the read time. The newest one is bigger with a short summary, so the page still shows which article matters most.
+
 **Accessible from the start.** Animations can be turned off by the visitor's system setting, and everything works with a keyboard. A fun site shouldn't exclude anyone.
 
 **Fun, but measured.** A playful site must not be a slow one, so I tested it with Lighthouse instead of guessing, and fixed what it found: fewer fonts, smaller page structure, and animations that don't hide content from screen readers.

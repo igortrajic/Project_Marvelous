@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Services from '../components/Services.astro';
 import Projects from '../components/Projects.astro';
+import Articles from '../components/Articles.astro';
 ---
 
 <Base
@@ -18,9 +19,11 @@ import Projects from '../components/Projects.astro';
 
     <Projects />
 
-    <!-- Next stage: articles as patch notes. Temporary placeholder. -->
-    <section id="articles" class="next-stage" aria-label="Next stage">
-      <p class="hud">World 03 · Patch notes</p>
+    <Articles />
+
+    <!-- Next stage: clients as a hall of fame. Temporary placeholder. -->
+    <section id="clients" class="next-stage" aria-label="Next stage">
+      <p class="hud">World 04 · Hall of fame</p>
       <p class="loading">Loading next stage<span aria-hidden="true">...</span></p>
     </section>
   </main>

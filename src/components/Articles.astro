@@ -1,0 +1,317 @@
+---
+// "Patch notes": the latest articles, printed in a terminal window like a game changelog.
+import { articles } from '../data/articles';
+
+const COMMAND = `cat patch-notes.log --latest ${articles.length}`;
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+
+<section id="articles" class="articles" aria-labelledby="articles-title">
+  <header class="intro">
+    <div class="intro-text">
+      <p class="hud kicker">World 03 <span aria-hidden="true">·</span> Articles</p>
+      <h2 id="articles-title">Patch notes. <em>Fresh from the studio.</em></h2>
+    </div>
+    <a class="all-link" href="#">See all our articles <span aria-hidden="true">▸</span></a>
+  </header>
+
+  <div class="terminal">
+    <div class="bar" aria-hidden="true">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="file">patch-notes.log</span>
+      <span class="status">Online</span>
+    </div>
+
+    <p class="prompt" aria-hidden="true">
+      <span class="sign">&gt;</span> <span class="command">{COMMAND}</span><span class="cursor"></span>
+    </p>
+
+    <ol class="log">
+      {articles.map((a, i) => (
+        <li class:list={['entry', { featured: i === 0 }]}>
+          <article class="entry-inner">
+            <p class="version">{a.version}</p>
+            <div class="body">
+              <p class="tag">+ {a.category}</p>
+              <h3 class="title">
+                <a href={a.href}>{a.title}</a>
+              </h3>
+              {i === 0 && <p class="excerpt">{a.excerpt}</p>}
+              <p class="meta">
+                <time datetime={a.date}>{formatDate(a.date)}</time>
+                <span aria-hidden="true">{' · '}</span>{a.author}
+                <span aria-hidden="true">{' · '}</span>{a.readMinutes} min read
+              </p>
+            </div>
+            <span class="go" aria-hidden="true">Read ▸</span>
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    <p class="eof" aria-hidden="true">-- end of log --</p>
+  </div>
+</section>
+
+<style>
+  .articles {
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .intro-text {
+    display: grid;
+    gap: 1rem;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--amber);
+  }
+  .intro h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.5rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .intro em {
+    color: var(--amber);
+    text-shadow: var(--glow);
+  }
+  .all-link {
+    font-family: var(--font-hud);
+    font-size: var(--step--1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--amber);
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid transparent;
+  }
+  .all-link:hover,
+  .all-link:focus-visible {
+    border-color: currentColor;
+  }
+
+  /* ---------- Terminal window ---------- */
+  .terminal {
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.14) 2px 3px),
+      var(--ink-2);
+    border: 1px solid var(--ink-3);
+    border-radius: 0.75rem;
+    box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.8);
+    font-family: var(--font-hud);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--ink-3);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dots {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .dots i {
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--ink-3);
+  }
+  .dots i:first-child {
+    background: var(--amber);
+  }
+  .file {
+    flex: 1;
+  }
+  .status::before {
+    content: '● ';
+    color: var(--amber);
+    animation: blink 1.2s steps(1) infinite;
+  }
+
+  .prompt {
+    margin: 0;
+    padding: 1.25rem clamp(1rem, 3vw, 2rem) 0.5rem;
+    font-size: var(--step--1);
+    color: var(--cream);
+  }
+  .sign {
+    color: var(--amber);
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 0.15em;
+    vertical-align: text-bottom;
+    background: var(--amber);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* ---------- Log entries ---------- */
+  .log {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem clamp(0.5rem, 2vw, 1rem);
+  }
+  .entry + .entry {
+    border-top: 1px dashed var(--ink-3);
+  }
+  .entry-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem 1.5rem;
+    padding: 1.25rem clamp(0.5rem, 2vw, 1rem);
+    transition: background 0.15s;
+  }
+  .version {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    color: var(--amber);
+  }
+  .body {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .tag {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-soft);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .title a {
+    color: var(--cream);
+    text-decoration: none;
+  }
+  /* The whole entry is clickable */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .entry-inner:has(a:focus-visible) {
+    outline: 2px solid var(--amber);
+    outline-offset: -2px;
+  }
+  .excerpt {
+    margin: 0.2rem 0 0;
+    max-width: 44rem;
+    font-family: var(--font-body);
+    color: var(--muted);
+  }
+  .meta {
+    margin: 0.2rem 0 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .go {
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--amber);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .entry-inner:hover,
+  .entry-inner:has(a:focus-visible) {
+    background: rgb(255 171 5 / 0.06);
+  }
+  .entry-inner:hover .title a,
+  .entry-inner:has(a:focus-visible) .title a {
+    color: var(--amber-soft);
+  }
+  .entry-inner:hover .go,
+  .entry-inner:has(a:focus-visible) .go {
+    opacity: 1;
+  }
+
+  /* Featured (latest) entry: bigger title + excerpt */
+  .featured .title {
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  }
+
+  .eof {
+    margin: 0;
+    padding: 0.75rem clamp(1rem, 3vw, 2rem) 1.25rem;
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    .entry-inner {
+      grid-template-columns: 7.5rem 1fr auto;
+      align-items: baseline;
+    }
+    .go {
+      align-self: center;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from '../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('.articles')!;
+  const command = section.querySelector<HTMLElement>('.command')!;
+  const entries = section.querySelectorAll<HTMLElement>('.entry');
+
+  if (!reduceMotion) {
+    const full = command.textContent ?? '';
+    const typed = { n: 0 };
+
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 70%', once: true } })
+      .from(section.querySelectorAll('.intro-text > *, .all-link'), { y: 24, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' })
+      // The command types itself in the prompt
+      .fromTo(typed, { n: 0 }, {
+        n: full.length,
+        duration: full.length * 0.035,
+        ease: 'none',
+        onStart: () => (command.textContent = ''),
+        onUpdate: () => (command.textContent = full.slice(0, Math.round(typed.n))),
+      }, '-=0.2')
+      // Then each entry "prints" from left to right, in hard steps like a slow terminal
+      .from(entries, {
+        clipPath: 'inset(0 100% 0 0)',
+        duration: 0.35,
+        stagger: 0.15,
+        ease: 'steps(8)',
+        clearProps: 'clipPath',
+      })
+      .from(section.querySelector('.eof'), { opacity: 0, duration: 0.01 });
+  }
+</script>
