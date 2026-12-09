@@ -24,6 +24,8 @@
 
 **Footer = end credits.** A game ends with credits, so the page does too: "Thanks for playing", then the agency's real address, email, phone and socials, laid out like film credits (role on the left, name on the right). "Play again" takes you back to the top. The contact buttons don't lead anywhere yet, because I may build a dedicated contact page later, like the agency has.
 
+**A world label and a progress bar, but no score.** The page is long, so the header shows which "world" you're in and a pixel bar fills up as you scroll, like a level map. It helps people find their way. I decided against a coin or score counter: the header is already full, and a score for scrolling means nothing to a client. A score belongs in the mini-game.
+
 **Accessible from the start.** Animations can be turned off by the visitor's system setting, and everything works with a keyboard. A fun site shouldn't exclude anyone.
 
 **Fun, but measured.** A playful site must not be a slow one, so I tested it with Lighthouse instead of guessing, and fixed what it found: fewer fonts, smaller page structure, and animations that don't hide content from screen readers.

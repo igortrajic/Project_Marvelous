@@ -1,0 +1,146 @@
+---
+// Lives inside the header:
+//  - a world label ("WORLD 02 / 05 · PROJECTS") that follows the section on screen
+//  - a pixel progress bar showing how far down the page you are
+// Both are visual helpers only (hidden from screen readers: the page headings already say where you are).
+import { worlds, worldCount } from '../data/worlds';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const first = worlds[0];
+---
+
+<p class="world hud" aria-hidden="true" data-worlds={JSON.stringify(worlds)} data-count={pad(worldCount)}>
+  <span class="world-num">{first.num === null ? 'Start' : `World ${pad(first.num)} / ${pad(worldCount)}`}</span>
+  <span class="world-name">{first.name}</span>
+</p>
+
+<div class="progress" aria-hidden="true">
+  <!-- The scroll timeline is set inline on purpose: the CSS minifier merges it into the
+       "animation" shorthand, which browsers then reject (a timeline can't go in the shorthand). -->
+  <div class="progress-fill" style="animation-timeline: scroll(root block)"></div>
+</div>
+
+<style>
+  /* ---------- World label ---------- */
+  .world {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto 0 1.25rem;
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+  .world-num {
+    color: var(--amber);
+  }
+  .world-name {
+    display: none;
+    color: var(--muted);
+  }
+  .world-name::before {
+    content: '· ';
+  }
+  @media (max-width: 22rem) {
+    .world {
+      display: none;
+    }
+  }
+  @media (min-width: 72rem) {
+    .world-name {
+      display: inline;
+    }
+  }
+
+  /* ---------- Progress bar ---------- */
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 4px;
+    pointer-events: none;
+    /* cut the bar into pixel blocks */
+    mask-image: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--amber);
+    box-shadow: 0 0 6px rgb(255 171 5 / 0.6);
+    transform-origin: 0 50%;
+    /* fallback: JS sets --progress (0 to 1) where scroll-driven animations aren't supported */
+    transform: scaleX(var(--progress, 0));
+  }
+
+  /* Modern browsers: the bar is driven by the page scroll in pure CSS, no JavaScript */
+  @supports (animation-timeline: scroll()) {
+    .progress-fill {
+      animation: fill linear both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      /* the global reduced-motion rule shortens animations; this one follows the
+         scroll (it never moves on its own), so it stays */
+      .progress-fill {
+        animation-duration: auto !important;
+      }
+    }
+  }
+  @keyframes fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from '../scripts/motion';
+  import type { World } from '../data/worlds';
+
+  const label = document.querySelector<HTMLElement>('.world')!;
+  const num = label.querySelector<HTMLElement>('.world-num')!;
+  const name = label.querySelector<HTMLElement>('.world-name')!;
+  const worlds: World[] = JSON.parse(label.dataset.worlds!);
+  const count = label.dataset.count!;
+
+  // ---------- World label: follow the section in the middle of the screen ----------
+  function show(world: World) {
+    const text = world.num === null ? (world.id === 'top' ? 'Start' : 'The end') : `World ${String(world.num).padStart(2, '0')} / ${count}`;
+    if (num.textContent === text) return;
+    num.textContent = text;
+    name.textContent = world.name;
+    if (!reduceMotion) gsap.fromTo(label, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'steps(4)' });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const world = worlds.find((w) => w.id === entry.target.id);
+        if (world) show(world);
+      }
+    },
+    // A thin line across the middle of the screen: whichever section crosses it is "current"
+    { rootMargin: '-50% 0px -50% 0px' },
+  );
+  worlds.forEach((w) => {
+    const el = document.getElementById(w.id);
+    if (el) observer.observe(el);
+  });
+
+  // ---------- Progress bar fallback for browsers without scroll-driven animations ----------
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    const fill = document.querySelector<HTMLElement>('.progress-fill')!;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.setProperty('--progress', String(max > 0 ? window.scrollY / max : 0));
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+</script>

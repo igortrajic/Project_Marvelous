@@ -1,5 +1,6 @@
 ---
 import { contact } from '../data/contact';
+import WorldTracker from './WorldTracker.astro';
 // Top HUD bar. On small screens the menu opens as a "PAUSED" screen.
 const links = [
   { label: 'The agency', href: '#' },
@@ -15,6 +16,8 @@ const links = [
     <span class="logo-badge" aria-hidden="true">P1</span>
     <span class="logo-word">Marvelous</span><span class="sr-only">, home</span>
   </a>
+
+  <WorldTracker />
 
   <button class="menu-toggle hud" aria-expanded="false" aria-controls="site-nav">
     <span class="menu-toggle-label">Menu</span>
