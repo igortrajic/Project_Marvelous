@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Credits from '../components/Credits.astro';
 import AgencyTitle from '../components/AgencyTitle.astro';
 import MainQuest from '../components/MainQuest.astro';
+import StoryMode from '../components/StoryMode.astro';
 import { agencyWorlds } from '../data/worlds';
 ---
 
@@ -19,8 +20,7 @@ import { agencyWorlds } from '../data/worlds';
 
     <MainQuest />
 
-    <!-- Story mode: history as save points (src/data/history.ts) -->
-    <section id="story" class="placeholder" aria-label="Our story"></section>
+    <StoryMode />
 
     <!-- Character select: the team (src/data/team.ts) -->
     <section id="crew" class="placeholder" aria-label="The crew"></section>

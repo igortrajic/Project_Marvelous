@@ -1,0 +1,191 @@
+---
+// Story mode: the agency's history as save points on a timeline (content in src/data/history.ts).
+// As you scroll, a pixel line fills up and each save point lights up ("Saved") when you reach it.
+// Without JS or with reduced motion, every save point is shown lit and the line is full.
+import { history } from '../data/history';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="story" class="story" aria-labelledby="story-title">
+  <header class="story-head">
+    <p class="hud kicker">World 02 <span aria-hidden="true">·</span> Story mode</p>
+    <h2 id="story-title" class="title">Our story, one save point at a time</h2>
+  </header>
+
+  <div class="timeline">
+    <div class="track" aria-hidden="true"><div class="track-fill"></div></div>
+
+    <ol class="saves">
+      {history.map((s, i) => (
+        <li class="save">
+          <span class="marker" aria-hidden="true"></span>
+          <p class="hud save-label" aria-hidden="true">
+            Save {pad(i + 1)} <span class="saved">· Saved</span>
+          </p>
+          <h3 class="save-title">
+            <span class="year">{s.year}</span>
+            <span class="name">{s.title}</span>
+          </h3>
+          <p class="save-text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .story {
+    padding: 6rem var(--gutter);
+  }
+
+  .story-head {
+    max-width: 52rem;
+    margin: 0 auto 3rem;
+  }
+  .kicker {
+    margin: 0 0 1rem;
+    color: var(--amber);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  /* Timeline: a track on the left, save points on the right */
+  .timeline {
+    --track-x: 0.75rem;
+    position: relative;
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+  .track {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: calc(var(--track-x) - 3px);
+    width: 6px;
+    background: var(--ink-3);
+  }
+  .track-fill {
+    height: 100%;
+    background: var(--amber);
+    box-shadow: var(--glow);
+    transform-origin: top;
+  }
+
+  .saves {
+    display: grid;
+    gap: clamp(3rem, 2rem + 4vw, 6rem);
+    margin: 0;
+    padding: 0 0 0 calc(var(--track-x) * 2 + 1.5rem);
+    list-style: none;
+  }
+  .save {
+    position: relative;
+  }
+
+  /* Square pixel marker sitting on the track */
+  .marker {
+    position: absolute;
+    top: 0.1rem;
+    left: calc(-1 * (var(--track-x) + 1.5rem) - 0.6rem);
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 3px solid var(--amber);
+    background: var(--amber);
+    box-shadow: var(--glow);
+    transition: background 0.2s steps(2), box-shadow 0.2s;
+  }
+
+  .save-label {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+  }
+  .saved {
+    color: var(--amber);
+  }
+
+  .save-title {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    font-weight: 400;
+  }
+  .year {
+    font-family: var(--font-pixel);
+    font-size: clamp(1.8rem, 1.2rem + 3vw, 3.25rem);
+    line-height: 1;
+    color: var(--amber);
+    text-shadow: var(--glow);
+    transition: color 0.2s, text-shadow 0.2s;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+  .save-text {
+    margin: 0.75rem 0 0;
+    max-width: 34rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* With the scroll animation on, save points wait dimmed until you reach them */
+  .story.is-animated .save:not(.is-saved) .marker {
+    background: var(--ink);
+    box-shadow: none;
+  }
+  .story.is-animated .save:not(.is-saved) .year {
+    color: var(--ink-3);
+    text-shadow: none;
+  }
+  .story.is-animated .save:not(.is-saved) .saved {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, reduceMotion } from '../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('.story')!;
+  const timeline = section.querySelector<HTMLElement>('.timeline')!;
+  const fill = section.querySelector<HTMLElement>('.track-fill')!;
+  const saves = section.querySelectorAll<HTMLElement>('.save');
+
+  if (!reduceMotion) {
+    section.classList.add('is-animated');
+
+    // The line fills as the timeline crosses the middle of the screen
+    gsap.fromTo(fill, { scaleY: 0 }, {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: timeline, start: 'top 55%', end: 'bottom 55%', scrub: true },
+    });
+
+    saves.forEach((save) => {
+      // Each save point lights up when it reaches the same line, and dims again if you scroll back above it
+      ScrollTrigger.create({
+        trigger: save,
+        start: 'top 55%',
+        onEnter: () => {
+          save.classList.add('is-saved');
+          gsap.fromTo(save.querySelector('.marker'), { scale: 1.6 }, { scale: 1, duration: 0.3, ease: 'steps(3)' });
+        },
+        onLeaveBack: () => save.classList.remove('is-saved'),
+      });
+      gsap.from(save.querySelectorAll('.save-label, .save-title, .save-text'), {
+        opacity: 0,
+        x: 16,
+        stagger: 0.08,
+        duration: 0.4,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: save, start: 'top 75%', once: true },
+      });
+    });
+  }
+</script>
