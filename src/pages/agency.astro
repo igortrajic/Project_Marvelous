@@ -1,6 +1,5 @@
 ---
 // The agency page ("The crew"): if the homepage is the game, this page is its making-of.
-// Foundation only: each section below is a placeholder, built one at a time.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Credits from '../components/Credits.astro';
@@ -8,6 +7,7 @@ import AgencyTitle from '../components/AgencyTitle.astro';
 import MainQuest from '../components/MainQuest.astro';
 import StoryMode from '../components/StoryMode.astro';
 import CharacterSelect from '../components/CharacterSelect.astro';
+import PlayerTwo from '../components/PlayerTwo.astro';
 import { agencyWorlds } from '../data/worlds';
 ---
 
@@ -25,18 +25,9 @@ import { agencyWorlds } from '../data/worlds';
 
     <CharacterSelect />
 
-    <!-- Player 2 wanted: join the team -->
-    <section id="join" class="placeholder" aria-label="Join the crew"></section>
+    <PlayerTwo />
   </main>
 
   <Credits />
 </Base>
 
-<style>
-  /* Temporary: gives the empty sections some height while they're being built */
-  .placeholder {
-    min-height: 60vh;
-    padding: calc(var(--header-h) + 3rem) var(--gutter) 3rem;
-    border-bottom: 1px dashed var(--ink-3);
-  }
-</style>

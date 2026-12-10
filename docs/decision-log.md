@@ -53,3 +53,5 @@
 **Generated pixel avatars, in the palette's colors only.** Each avatar is built from the person's name (hair style, glasses, collar, colors), so it always looks the same without me drawing 29 by hand. They're generic characters, not portraits, and I only use the site's own colors, so I don't guess anyone's skin tone and the avatars also turn green with the secret palette.
 
 **Two bonus characters outside the filter.** The agency's joke card (Jean-Claude Van Damme) becomes a locked character, and their mascot Pocket is a secret one that the Konami code unlocks. I keep them in a separate bonus row so the filter counts only the real crew. Without JavaScript Pocket stays hidden, because a secret that is always on screen isn't a secret.
+
+**Joining the crew as a two-player lobby.** "Player 2 wanted" shows the crew as player one, ready, and an empty dashed slot for player two that lights up when you point at the button. I don't know which jobs are open, so I didn't invent listings: the button opens an email to the agency with a ready subject, and LinkedIn is the second option.

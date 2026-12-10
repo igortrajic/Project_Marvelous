@@ -9,6 +9,8 @@ export const contact = {
   email: 'hello@marvelous.digital',
   phone: '+41 21 533 11 11',
   phoneHref: 'tel:+41215331111',
+  // "Player 2 wanted" on the agency page: applications go to the main email with a ready subject
+  applySubject: 'Player 2 ready: application',
   socials: [
     { label: 'Dribbble', href: 'https://dribbble.com/marvelous-digital' },
     { label: 'Instagram', href: 'https://www.instagram.com/marvelous.digital/' },

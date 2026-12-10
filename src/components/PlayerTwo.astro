@@ -1,0 +1,247 @@
+---
+// "Player 2 wanted": the join-the-crew call to action, shown as a two-player lobby.
+// P1 is the crew (ready), P2 is the empty slot waiting for the visitor.
+// No job listings: the button opens an email with a ready subject, LinkedIn is the second option.
+import { contact } from '../data/contact';
+import { team } from '../data/team';
+import PixelAvatar from './PixelAvatar.astro';
+
+const crew = team.filter((m) => !m.special);
+const lobby = crew.slice(0, 3); // a few faces for the P1 slot (decorative)
+const linkedin = contact.socials.find((s) => s.label === 'LinkedIn');
+const applyHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.applySubject)}`;
+---
+
+<section id="join" class="join" aria-labelledby="join-title">
+  <p class="hud kicker">World 04 <span aria-hidden="true">·</span> Join us</p>
+  <h2 id="join-title" class="title">Player 2 <em>wanted</em></h2>
+  <p class="sub">
+    Designer, developer, project manager or something we haven't thought of yet? If you'd fit the crew,
+    tell us what you play best.
+  </p>
+
+  <div class="lobby" aria-hidden="true">
+    <div class="slot slot-p1">
+      <p class="slot-tag">P1</p>
+      <div class="faces">
+        {lobby.map((m) => <div class="face"><PixelAvatar name={m.name} /></div>)}
+      </div>
+      <p class="hud slot-name">The crew · {crew.length}</p>
+      <p class="hud slot-state">Ready</p>
+    </div>
+
+    <p class="versus">+</p>
+
+    <div class="slot slot-p2">
+      <p class="slot-tag">P2</p>
+      <div class="faces">
+        <div class="face face-empty">?</div>
+      </div>
+      <p class="hud slot-name">You?</p>
+      <p class="hud slot-state blink">Press start</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="apply" href={applyHref}>
+      <span class="arrow" aria-hidden="true">▸</span>
+      <span>Press start to join</span>
+    </a>
+    {linkedin && (
+      <a class="follow" href={linkedin.href} rel="noopener" target="_blank">
+        Follow us on LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    )}
+  </div>
+  <p class="hud note">Opens an email to {contact.email}</p>
+</section>
+
+<style>
+  .join {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 6rem var(--gutter);
+    text-align: center;
+  }
+  .kicker {
+    margin: 0;
+    color: var(--amber);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 1.6rem + 4.5vw, 5rem);
+    line-height: 1;
+  }
+  .title em {
+    color: var(--amber);
+    text-shadow: var(--glow);
+  }
+  .sub {
+    margin: 0;
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  /* Two-player lobby */
+  .lobby {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+  .slot {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 14rem;
+    padding: 1.5rem 1rem 1rem;
+    background: var(--ink-2);
+    border: 2px solid var(--amber);
+  }
+  .slot p {
+    margin: 0;
+  }
+  .slot-tag {
+    position: absolute;
+    top: -0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.4rem;
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    color: var(--ink);
+    background: var(--amber);
+  }
+  .faces {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .face {
+    width: 3.5rem;
+    border: 2px solid var(--ink-3);
+  }
+  .slot-state {
+    color: var(--amber);
+  }
+
+  /* P2: empty, dashed, waiting */
+  .slot-p2 {
+    border-style: dashed;
+    border-color: var(--ink-3);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .slot-p2 .slot-tag {
+    color: var(--cream);
+    background: var(--ink-3);
+    transition: background 0.2s, color 0.2s;
+  }
+  .face-empty {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    font-family: var(--font-pixel);
+    font-size: 1.4rem;
+    color: var(--muted);
+    background: var(--ink);
+    border-style: dashed;
+  }
+  .blink {
+    animation: blink 1s steps(1) infinite;
+  }
+  .versus {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: 1.25rem;
+    color: var(--muted);
+  }
+
+  /* Pointing at the button "plugs in" player 2 */
+  .join:has(.apply:hover, .apply:focus-visible) .slot-p2 {
+    border-style: solid;
+    border-color: var(--amber);
+    box-shadow: var(--glow);
+  }
+  .join:has(.apply:hover, .apply:focus-visible) .slot-p2 .slot-tag {
+    color: var(--ink);
+    background: var(--amber);
+  }
+
+  /* Buttons */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+  .apply {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.4rem;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 0.95rem);
+    color: var(--ink);
+    background: var(--amber);
+    border: 2px solid var(--amber);
+    text-decoration: none;
+    box-shadow: var(--glow);
+    transition: background 0.15s, color 0.15s;
+  }
+  .apply:hover,
+  .apply:focus-visible {
+    color: var(--amber);
+    background: var(--ink);
+  }
+  .apply .arrow {
+    animation: blink 1s steps(1) infinite;
+  }
+  .follow {
+    color: var(--cream);
+    text-underline-offset: 0.25em;
+  }
+  .follow:hover {
+    color: var(--amber);
+  }
+  .note {
+    margin: 0;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blink,
+    .apply .arrow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from '../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('.join')!;
+  const $ = (sel: string) => section.querySelectorAll(sel);
+
+  if (!reduceMotion) {
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 70%', once: true } })
+      .from($('.kicker, .title, .sub'), { opacity: 0, y: 20, stagger: 0.08, duration: 0.5, ease: 'power3.out' })
+      // The two players slide into the lobby from each side
+      .from($('.slot-p1'), { x: -60, opacity: 0, duration: 0.4, ease: 'steps(4)' }, '-=0.2')
+      .from($('.slot-p2'), { x: 60, opacity: 0, duration: 0.4, ease: 'steps(4)' }, '<')
+      .from($('.versus'), { scale: 0, duration: 0.3, ease: 'back.out(3)' })
+      .from($('.actions, .note'), { opacity: 0, y: 12, stagger: 0.08, duration: 0.4, ease: 'power3.out' });
+  }
+</script>
