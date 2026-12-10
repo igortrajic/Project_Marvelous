@@ -1,6 +1,6 @@
 # Marvelous · Arcade Studio redesign
 
-Homepage redesign exercise built with Astro, GSAP (ScrollTrigger + SplitText) and Lenis.
+Redesign exercise (homepage and agency page) built with Astro, GSAP (ScrollTrigger + SplitText) and Lenis.
 
 ```bash
 npm install
@@ -17,6 +17,7 @@ Scoreboard numbers in `src/components/Hero.astro` are placeholders.
 
 ## Docs
 
+- **Full documentation (what I built and why): `docs/documentation.md`**
 - What v1 is: `docs/contract.md`
 - Decisions and why: `docs/decision-log.md`
 - Glossary (Level, Boss, Loot…): `CONTEXT.md`
