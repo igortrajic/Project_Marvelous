@@ -1,0 +1,204 @@
+---
+// Agency page title card: the "making-of" opening, like a chapter card in a game.
+// The save file shows real facts: founding year (first save point), base, crew size.
+import { history } from '../data/history';
+import { team } from '../data/team';
+
+const founded = history[0].year;
+const crew = team.filter((m) => !m.special).length;
+const saveFile = [
+  { label: 'Since', value: String(founded) },
+  { label: 'Base', value: 'Vevey' },
+  { label: 'Crew', value: String(crew) },
+];
+---
+
+<section id="top" class="title-card" aria-labelledby="agency-title">
+  <p class="bg-year" aria-hidden="true">{founded}</p>
+
+  <div class="title-card-inner">
+    <p class="hud kicker">The agency <span aria-hidden="true">·</span> Behind the scenes</p>
+
+    <h1 id="agency-title" class="title">Who are <em>we</em>?</h1>
+
+    <p class="sub">
+      We build tailor-made digital worlds for you. Here is the making-of: where we come from, what
+      drives us, and the crew behind every level.
+    </p>
+
+    <dl class="save-file">
+      {saveFile.map((s) => (
+        <div class="save-row">
+          <dt class="hud">{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <a class="continue" href="#quest">
+      <span class="arrow" aria-hidden="true">▸</span>
+      <span>Continue</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .title-card {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: calc(var(--header-h) + 2rem) var(--gutter) 3rem;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Huge faint founding year behind the title */
+  .bg-year {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: clamp(6rem, 22vw, 22rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--amber) 14%, transparent);
+    user-select: none;
+  }
+
+  .title-card-inner {
+    max-width: 52rem;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  /* Hidden until the intro reveals it; .no-intro (Base.astro) is the safety net */
+  :global(.js:not(.no-intro)) .title-card-inner {
+    opacity: 0;
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--amber);
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--step-hero);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .title em {
+    color: var(--amber);
+    text-shadow: var(--glow);
+  }
+
+  .sub {
+    margin: 0;
+    max-width: 34rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  /* Save file: a small HUD panel with the key facts */
+  .save-file {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0.5rem 0 0;
+    border: 2px solid var(--ink-3);
+    background: color-mix(in srgb, var(--ink-2) 85%, transparent);
+  }
+  .save-row {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.8rem 1.4rem;
+  }
+  .save-row + .save-row {
+    border-left: 2px solid var(--ink-3);
+  }
+  .save-row dt {
+    font-size: 0.7rem;
+  }
+  .save-row dd {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.8rem, 0.7rem + 0.5vw, 1.1rem);
+    color: var(--amber-soft);
+  }
+
+  .continue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.3rem;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.75rem, 0.7rem + 0.3vw, 0.95rem);
+    color: var(--amber);
+    text-decoration: none;
+    border: 2px solid currentColor;
+    transition: background 0.15s, color 0.15s;
+  }
+  .continue .arrow {
+    animation: blink 1s steps(1) infinite;
+  }
+  .continue:hover,
+  .continue:focus-visible {
+    background: var(--amber);
+    color: var(--ink);
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .continue .arrow {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, SplitText, reduceMotion } from '../scripts/motion';
+
+  // Tell the safety net in Base.astro that the intro script is running
+  document.documentElement.classList.add('hero-ready');
+  const card = document.querySelector<HTMLElement>('.title-card')!;
+  const inner = card.querySelector<HTMLElement>('.title-card-inner')!;
+  const $ = (sel: string) => card.querySelectorAll(sel);
+
+  if (reduceMotion) {
+    inner.style.opacity = '1';
+  } else {
+    document.fonts.ready.then(() => {
+      const title = inner.querySelector('.title')!;
+      const split = SplitText.create(title, { type: 'words,chars' });
+      const em = title.querySelector('em');
+
+      gsap.set(inner, { opacity: 1 });
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        // Chapter card fades in from black
+        .from($('.bg-year'), { opacity: 0, scale: 1.1, duration: 1.2, ease: 'power2.out' })
+        .from($('.kicker'), { opacity: 0, duration: 0.01 }, 0.2)
+        // The question is typed out, letter by letter
+        .from(split.chars, { opacity: 0, duration: 0.01, stagger: 0.06, ease: 'none' }, 0.4)
+        .to(em, { keyframes: { opacity: [0.2, 1, 0.3, 1] }, duration: 0.4, ease: 'none' })
+        .from($('.sub'), { opacity: 0, y: 12, duration: 0.5 }, '-=0.1')
+        // Save file rows load one after another
+        .from($('.save-row'), { opacity: 0, x: -8, stagger: 0.12, duration: 0.3, ease: 'steps(3)' }, '-=0.2')
+        .from($('.continue'), { opacity: 0, scale: 0.8, duration: 0.4, ease: 'back.out(3)' }, '-=0.1');
+
+      // On scroll the card drifts away and the year sinks behind it
+      const scroll = { trigger: card, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to(inner, { yPercent: -15, opacity: 0.2, ease: 'none', scrollTrigger: scroll });
+      gsap.to($('.bg-year'), { yPercent: 20, ease: 'none', scrollTrigger: { ...scroll } });
+    });
+  }
+</script>

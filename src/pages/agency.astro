@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Credits from '../components/Credits.astro';
+import AgencyTitle from '../components/AgencyTitle.astro';
 import { agencyWorlds } from '../data/worlds';
 ---
 
@@ -13,11 +14,7 @@ import { agencyWorlds } from '../data/worlds';
 >
   <Header worlds={agencyWorlds} />
   <main id="main">
-    <!-- Title card: "Who are we?" -->
-    <section id="top" class="placeholder" aria-labelledby="agency-title">
-      <h1 id="agency-title">Who are we?</h1>
-      <p>We build tailor-made digital worlds for you.</p>
-    </section>
+    <AgencyTitle />
 
     <!-- Main quest: the mission -->
     <section id="quest" class="placeholder" aria-label="Our mission"></section>
@@ -41,10 +38,5 @@ import { agencyWorlds } from '../data/worlds';
     min-height: 60vh;
     padding: calc(var(--header-h) + 3rem) var(--gutter) 3rem;
     border-bottom: 1px dashed var(--ink-3);
-  }
-  h1 {
-    font-family: var(--font-display);
-    font-size: var(--step-hero);
-    line-height: 1;
   }
 </style>
