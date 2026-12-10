@@ -394,6 +394,7 @@ import CartridgeArt from './CartridgeArt.astro';
 
 <script>
   import { gsap, reduceMotion } from '../scripts/motion';
+  import { onResize } from '../scripts/offscreen';
   import { pad2 } from '../lib/format';
 
   const section = document.querySelector<HTMLElement>('#projects')!;
@@ -437,7 +438,7 @@ import CartridgeArt from './CartridgeArt.astro';
       requestAnimationFrame(update);
     }
   }, { passive: true });
-  window.addEventListener('resize', update);
+  onResize(update);
   update();
 
   // ---------- Mouse drag (touch and trackpads already scroll natively) ----------

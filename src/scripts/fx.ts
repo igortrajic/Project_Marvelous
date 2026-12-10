@@ -4,6 +4,7 @@
 // Nothing is created when the visitor asks for reduced motion.
 // The animation loop only runs while there are particles on screen.
 import { reduceMotion } from './motion';
+import { onResize } from './offscreen';
 
 const PIXEL = 6; // size of one "pixel", in CSS px
 const MAX_PARTICLES = 400;
@@ -48,7 +49,7 @@ function setup() {
   document.body.append(canvas);
   ctx = canvas.getContext('2d');
   resize();
-  window.addEventListener('resize', resize);
+  onResize(resize);
 }
 
 function resize() {

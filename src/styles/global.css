@@ -157,6 +157,12 @@ a {
   image-rendering: pixelated;
 }
 
+/* Set by pauseWhenOffscreen() (src/scripts/offscreen.ts): endless animations rest while off screen */
+.is-offscreen,
+.is-offscreen * {
+  animation-play-state: paused !important;
+}
+
 /* Shared HUD blink (cursors, arrows, "Press start"). A section can blink softer with --blink-low. */
 @keyframes blink {
   50% { opacity: var(--blink-low, 0); }

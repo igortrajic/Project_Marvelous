@@ -198,8 +198,10 @@ import { clientRows } from '../data/clients';
 
 <script>
   import { gsap, reduceMotion } from '../scripts/motion';
+  import { pauseWhenOffscreen } from '../scripts/offscreen';
 
   const section = document.querySelector<HTMLElement>('#clients')!;
+  pauseWhenOffscreen(section);
   const button = section.querySelector<HTMLButtonElement>('.pause')!;
   const label = button.querySelector('.pause-label')!;
 

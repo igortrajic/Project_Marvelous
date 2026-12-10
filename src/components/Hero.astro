@@ -200,10 +200,12 @@ const pad = (n: number) => String(n).padStart(4, '0');
 
 <script>
   import { gsap, SplitText, reduceMotion } from '../scripts/motion';
+  import { pauseWhenOffscreen } from '../scripts/offscreen';
 
   // Tell the safety net in Base.astro that the intro script is running
   document.documentElement.classList.add('hero-ready');
   const hero = document.querySelector<HTMLElement>('#top')!;
+  pauseWhenOffscreen(hero);
   const inner = hero.querySelector<HTMLElement>('.hero-inner')!;
   // Always search inside the hero: other sections use the same class names (e.g. .kicker)
   const $ = (sel: string) => hero.querySelectorAll(sel);
