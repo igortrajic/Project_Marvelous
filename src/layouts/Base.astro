@@ -10,6 +10,19 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+
+// Runs before anything else: marks that JS is on (.js), and is a safety net for the hero intro:
+// if the intro script hasn't started after 4 s (failed to load, error...), show the hero without animation.
+// Astro doesn't fingerprint is:inline scripts for the CSP (astro.config.mjs), so its hash is added here,
+// computed from the same text that is printed below: change the script and the hash follows.
+const headScript = `document.documentElement.classList.add('js');
+setTimeout(function () {
+  if (!document.documentElement.classList.contains('hero-ready')) {
+    document.documentElement.classList.add('no-intro');
+  }
+}, 4000);`;
+const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(headScript));
+Astro.csp?.insertScriptHash(`sha256-${btoa(String.fromCharCode(...new Uint8Array(digest)))}`);
 ---
 
 <!doctype html>
@@ -23,16 +36,7 @@ const { title, description } = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifItalic} as="font" type="font/woff2" crossorigin />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-      // Safety net: if the hero intro script hasn't started after 4 s (failed to load, error...),
-      // show the hero without animation instead of an empty title screen.
-      setTimeout(function () {
-        if (!document.documentElement.classList.contains('hero-ready')) {
-          document.documentElement.classList.add('no-intro');
-        }
-      }, 4000);
-    </script>
+    <script is:inline set:html={headScript} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
