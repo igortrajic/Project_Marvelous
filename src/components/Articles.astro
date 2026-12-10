@@ -1,5 +1,6 @@
 ---
 // "Patch notes": the latest articles, printed in a terminal window like a game changelog.
+import { worldLabel } from '../data/worlds';
 import { articles } from '../data/articles';
 
 const COMMAND = `cat patch-notes.log --latest ${articles.length}`;
@@ -10,7 +11,7 @@ const formatDate = (iso: string) =>
 <section id="articles" class="articles" aria-labelledby="articles-title">
   <header class="intro">
     <div class="intro-text">
-      <p class="hud kicker">World 03 <span aria-hidden="true">·</span> Articles</p>
+      <p class="hud kicker">{worldLabel('articles')} <span aria-hidden="true">·</span> Articles</p>
       <h2 id="articles-title">Patch notes. <em>Fresh from the studio.</em></h2>
     </div>
     <a class="all-link" href="#">See all our articles <span aria-hidden="true">▸</span></a>

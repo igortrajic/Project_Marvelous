@@ -1,4 +1,5 @@
 ---
+import { worldLabel } from '../data/worlds';
 import { contact } from '../data/contact';
 // "Continue?" screen: the final call to action, like the countdown after a game over.
 // The countdown only runs while the section is on screen. It is decorative
@@ -9,7 +10,7 @@ const BLOCKS = 10;
 <section id="continue" class="continue" aria-labelledby="continue-title">
   <div class="glow" aria-hidden="true"></div>
 
-  <p class="hud kicker">World 05 <span aria-hidden="true">·</span> Contact</p>
+  <p class="hud kicker">{worldLabel('continue')} <span aria-hidden="true">·</span> Contact</p>
 
   <h2 id="continue-title" class="title">Continue<em>?</em></h2>
 

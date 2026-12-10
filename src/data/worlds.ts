@@ -1,5 +1,6 @@
-// Each page's sections, in order, as shown in the header's world label.
-// id = the section's id in the page. num = world number (null for the title screen and credits).
+// Each page's sections, in order, as shown in the header's world label and in each section's kicker.
+// id = the section's id in the page. The world number comes from the order: reorder the list, the numbers follow.
+// bookend = the title screen and credits, which get no number.
 
 export interface World {
   id: string;
@@ -7,21 +8,40 @@ export interface World {
   name: string;
 }
 
-export const homeWorlds: World[] = [
-  { id: 'top', num: null, name: 'Title screen' },
-  { id: 'level-select', num: 1, name: 'Services' },
-  { id: 'projects', num: 2, name: 'Projects' },
-  { id: 'articles', num: 3, name: 'Articles' },
-  { id: 'clients', num: 4, name: 'Clients' },
-  { id: 'continue', num: 5, name: 'Contact' },
-  { id: 'credits', num: null, name: 'Credits' },
-];
+interface WorldEntry {
+  id: string;
+  name: string;
+  bookend?: true;
+}
 
-export const agencyWorlds: World[] = [
-  { id: 'top', num: null, name: 'The agency' },
-  { id: 'quest', num: 1, name: 'Main quest' },
-  { id: 'story', num: 2, name: 'Story mode' },
-  { id: 'crew', num: 3, name: 'The crew' },
-  { id: 'join', num: 4, name: 'Join us' },
-  { id: 'credits', num: null, name: 'Credits' },
-];
+function numbered(list: WorldEntry[]): World[] {
+  let n = 0;
+  return list.map(({ id, name, bookend }) => ({ id, name, num: bookend ? null : ++n }));
+}
+
+export const homeWorlds = numbered([
+  { id: 'top', name: 'Title screen', bookend: true },
+  { id: 'level-select', name: 'Services' },
+  { id: 'projects', name: 'Projects' },
+  { id: 'articles', name: 'Articles' },
+  { id: 'clients', name: 'Clients' },
+  { id: 'continue', name: 'Contact' },
+  { id: 'credits', name: 'Credits', bookend: true },
+]);
+
+export const agencyWorlds = numbered([
+  { id: 'top', name: 'The agency', bookend: true },
+  { id: 'quest', name: 'Main quest' },
+  { id: 'story', name: 'Story mode' },
+  { id: 'crew', name: 'The crew' },
+  { id: 'join', name: 'Join us' },
+  { id: 'credits', name: 'Credits', bookend: true },
+]);
+
+// "World 01" for a section id, used in the section kickers so they always match the header.
+// Numbered ids are unique across both pages; an unknown id stops the build instead of showing a wrong label.
+export function worldLabel(id: string): string {
+  const world = [...homeWorlds, ...agencyWorlds].find((w) => w.id === id && w.num !== null);
+  if (!world) throw new Error(`worldLabel: no numbered world with id "${id}" in src/data/worlds.ts`);
+  return `World ${String(world.num).padStart(2, '0')}`;
+}

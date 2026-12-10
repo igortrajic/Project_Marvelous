@@ -3,6 +3,7 @@
 // Avatars are generated pixel characters (src/lib/avatar.ts), not portraits.
 // Bonus row, outside the filter: a locked character (always shown) and a secret one (the Konami code unlocks it).
 // Without JS the filter stays hidden, the whole crew is shown, and the secret stays secret.
+import { worldLabel } from '../data/worlds';
 import { team, crewClasses } from '../data/team';
 import PixelAvatar from './PixelAvatar.astro';
 
@@ -17,7 +18,7 @@ const filters = [
 
 <section id="crew" class="crew" aria-labelledby="crew-title">
   <header class="crew-head">
-    <p class="hud kicker">World 03 <span aria-hidden="true">·</span> Character select</p>
+    <p class="hud kicker">{worldLabel('crew')} <span aria-hidden="true">·</span> Character select</p>
     <h2 id="crew-title" class="title">Choose your crew</h2>
     <p class="sub">
       {crew.length} digital heroes in Vevey. Pick a class to see who plays it.

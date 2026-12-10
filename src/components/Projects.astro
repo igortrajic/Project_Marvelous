@@ -2,6 +2,7 @@
 // "Cartridges": the projects on a sideways shelf.
 // Native horizontal scroll with snapping (swipe, trackpad, keyboard), plus
 // prev/next buttons, a counter, mouse drag and a 3D tilt on hover (added by JS).
+import { worldLabel } from '../data/worlds';
 import { projects } from '../data/projects';
 import CartridgeArt from './CartridgeArt.astro';
 
@@ -11,7 +12,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section id="projects" class="projects" aria-labelledby="projects-title">
   <header class="intro">
     <div class="intro-text">
-      <p class="hud kicker">World 02 <span aria-hidden="true">·</span> Projects</p>
+      <p class="hud kicker">{worldLabel('projects')} <span aria-hidden="true">·</span> Projects</p>
       <h2 id="projects-title">Pick a cartridge. <em>Press play.</em></h2>
     </div>
 

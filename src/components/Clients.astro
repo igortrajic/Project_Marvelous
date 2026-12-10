@@ -3,13 +3,14 @@
 // The motion is pure CSS. Each row repeats its list once (hidden from screen readers)
 // so the loop is seamless. A Pause button stops it (moving content must be stoppable),
 // and with reduced motion the names simply sit in a static list.
+import { worldLabel } from '../data/worlds';
 import { clientRows } from '../data/clients';
 ---
 
 <section id="clients" class="clients" aria-labelledby="clients-title">
   <header class="intro">
     <div class="intro-text">
-      <p class="hud kicker">World 04 <span aria-hidden="true">·</span> Clients</p>
+      <p class="hud kicker">{worldLabel('clients')} <span aria-hidden="true">·</span> Clients</p>
       <h2 id="clients-title">Hall of fame. <em>Players who trusted us.</em></h2>
     </div>
     <button class="pause hud">

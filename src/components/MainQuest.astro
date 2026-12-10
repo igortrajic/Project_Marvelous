@@ -1,6 +1,7 @@
 ---
 // Main quest: the agency's mission, shown as an open quest log (content in src/data/quest.ts).
 // The quest is never "complete": its status stays "in progress" since the founding year.
+import { worldLabel } from '../data/worlds';
 import { quest } from '../data/quest';
 import { history } from '../data/history';
 
@@ -9,7 +10,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="quest" class="quest" aria-labelledby="quest-title">
-  <p class="hud kicker">World 01 <span aria-hidden="true">·</span> Main quest</p>
+  <p class="hud kicker">{worldLabel('quest')} <span aria-hidden="true">·</span> Main quest</p>
 
   <article class="quest-log">
     <header class="log-head">

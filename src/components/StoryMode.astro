@@ -3,6 +3,7 @@
 // As you scroll, a pixel line fills up and each save point lights up ("Saved") when you reach it.
 // Without JS or with reduced motion, every save point is shown lit and the line is full.
 // A save point with a rename (2019) glitches from the old name to the new one when it lights up.
+import { worldLabel } from '../data/worlds';
 import { history } from '../data/history';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -10,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <section id="story" class="story" aria-labelledby="story-title">
   <header class="story-head">
-    <p class="hud kicker">World 02 <span aria-hidden="true">·</span> Story mode</p>
+    <p class="hud kicker">{worldLabel('story')} <span aria-hidden="true">·</span> Story mode</p>
     <h2 id="story-title" class="title">Our story, one save point at a time</h2>
   </header>
 

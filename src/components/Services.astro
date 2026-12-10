@@ -3,6 +3,7 @@
 // Without JS every level is shown, stacked. With JS:
 //  - desktop: level map on the left, the selected level plays on a CRT screen on the right
 //  - mobile:  an accordion, one level open at a time
+import { worldLabel } from '../data/worlds';
 import { services } from '../data/services';
 import PixelIcon from './PixelIcon.astro';
 
@@ -12,7 +13,7 @@ const total = pad(services.length);
 
 <section id="level-select" class="services" aria-labelledby="services-title">
   <header class="intro">
-    <p class="hud kicker">World 01 <span aria-hidden="true">·</span> Services</p>
+    <p class="hud kicker">{worldLabel('level-select')} <span aria-hidden="true">·</span> Services</p>
     <h2 id="services-title">
       Six levels, from first idea to launch day. <em>And beyond.</em>
     </h2>
