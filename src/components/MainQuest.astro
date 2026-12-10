@@ -1,0 +1,189 @@
+---
+// Main quest: the agency's mission, shown as an open quest log (content in src/data/quest.ts).
+// The quest is never "complete": its status stays "in progress" since the founding year.
+import { quest } from '../data/quest';
+import { history } from '../data/history';
+
+const since = history[0].year;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section id="quest" class="quest" aria-labelledby="quest-title">
+  <p class="hud kicker">World 01 <span aria-hidden="true">·</span> Main quest</p>
+
+  <article class="quest-log">
+    <header class="log-head">
+      <p class="hud log-label">Quest log</p>
+      <p class="hud log-status">
+        <span class="dot" aria-hidden="true"></span>In progress since {since}
+      </p>
+    </header>
+
+    <h2 id="quest-title" class="title">{quest.name}</h2>
+    <p class="brief">{quest.brief}</p>
+
+    <h3 class="hud list-label">Objectives</h3>
+    <ol class="objectives">
+      {quest.objectives.map((o, i) => (
+        <li class="objective">
+          <span class="num" aria-hidden="true">{pad(i + 1)}</span>
+          <div>
+            <h4 class="obj-title">{o.title}</h4>
+            <p class="obj-text">{o.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="reward">
+      <span class="hud reward-label">Reward</span>
+      <span>{quest.reward}</span>
+    </p>
+  </article>
+</section>
+
+<style>
+  .quest {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: 6rem var(--gutter);
+  }
+
+  .kicker {
+    margin: 0;
+    color: var(--amber);
+  }
+
+  /* The quest log panel, with pixel corners */
+  .quest-log {
+    width: min(100%, 52rem);
+    padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+    border: 2px solid var(--ink-3);
+    background: var(--ink-2);
+    box-shadow: 6px 6px 0 color-mix(in srgb, var(--amber) 20%, transparent);
+    clip-path: polygon(
+      0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px,
+      100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%,
+      6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)
+    );
+  }
+
+  .log-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px dashed var(--ink-3);
+  }
+  .log-head p {
+    margin: 0;
+  }
+  .log-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--amber-soft);
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--amber);
+    animation: blink 1.2s steps(1) infinite;
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .brief {
+    margin: 1rem 0 2rem;
+    max-width: 40rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .list-label {
+    margin: 0 0 1rem;
+    font-weight: 400;
+    color: var(--amber);
+  }
+  .objectives {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .objective {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .num {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    padding: 0.4rem;
+    color: var(--ink);
+    background: var(--amber);
+  }
+  .obj-title {
+    margin: 0;
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+  .obj-text {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .reward {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 2px dashed var(--ink-3);
+  }
+  .reward-label {
+    color: var(--amber);
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, reduceMotion } from '../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('.quest')!;
+  const $ = (sel: string) => section.querySelectorAll(sel);
+
+  if (!reduceMotion) {
+    gsap.timeline({ scrollTrigger: { trigger: section, start: 'top 70%', once: true } })
+      .from($('.kicker'), { opacity: 0, y: 20, duration: 0.5, ease: 'power3.out' })
+      // The log window opens like a game menu
+      .from($('.quest-log'), { scaleY: 0.02, filter: 'brightness(3)', duration: 0.4, ease: 'expo.out', clearProps: 'filter,transform' }, '-=0.2')
+      .from($('.log-head, .title, .brief'), { opacity: 0, y: 12, stagger: 0.08, duration: 0.4, ease: 'power3.out' })
+      // Objectives get added to the log one by one
+      .from($('.objective'), { opacity: 0, x: -16, stagger: 0.15, duration: 0.3, ease: 'steps(4)' })
+      .from($('.reward'), { opacity: 0, duration: 0.3 });
+  }
+</script>

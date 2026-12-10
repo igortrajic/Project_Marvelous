@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Credits from '../components/Credits.astro';
 import AgencyTitle from '../components/AgencyTitle.astro';
+import MainQuest from '../components/MainQuest.astro';
 import { agencyWorlds } from '../data/worlds';
 ---
 
@@ -16,8 +17,7 @@ import { agencyWorlds } from '../data/worlds';
   <main id="main">
     <AgencyTitle />
 
-    <!-- Main quest: the mission -->
-    <section id="quest" class="placeholder" aria-label="Our mission"></section>
+    <MainQuest />
 
     <!-- Story mode: history as save points (src/data/history.ts) -->
     <section id="story" class="placeholder" aria-label="Our story"></section>
