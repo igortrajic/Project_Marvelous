@@ -3,12 +3,12 @@
 // Without JS every level is shown, stacked. With JS:
 //  - desktop: level map on the left, the selected level plays on a CRT screen on the right
 //  - mobile:  an accordion, one level open at a time
+import { pad2 } from '../lib/format';
 import { worldLabel } from '../data/worlds';
 import { services } from '../data/services';
 import PixelIcon from './PixelIcon.astro';
 
-const pad = (n: number) => String(n).padStart(2, '0');
-const total = pad(services.length);
+const total = pad2(services.length);
 ---
 
 <section id="level-select" class="services" aria-labelledby="services-title">
@@ -23,7 +23,7 @@ const total = pad(services.length);
 
   <ol class="levels" style={`--count: ${services.length}`}>
     {services.map((s, i) => {
-      const n = pad(i + 1);
+      const n = pad2(i + 1);
       return (
         <li class="level" data-level={i}>
           <h3 style={`--row: ${i + 1}`}>
@@ -90,6 +90,7 @@ const total = pad(services.length);
 
 <style>
   .services {
+    --blink-low: 0.35; /* softer blink in this section (global @keyframes blink) */
     max-width: 82rem;
     margin-inline: auto;
     padding: clamp(5rem, 10vw, 9rem) var(--gutter);
@@ -125,9 +126,6 @@ const total = pad(services.length);
     font-size: 0.65rem;
     color: var(--amber);
     animation: blink 1.2s steps(1) infinite;
-  }
-  @keyframes blink {
-    50% { opacity: 0.35; }
   }
 
   /* ---------- Level list (mobile first: accordion) ---------- */

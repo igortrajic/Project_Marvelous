@@ -73,3 +73,6 @@ export const team: Member[] = [
     ],
   },
 ];
+
+// The real crew, without the bonus characters (locked and secret)
+export const crew = team.filter((m) => !m.special);

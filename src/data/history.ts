@@ -31,3 +31,6 @@ export const history: SavePoint[] = [
     text: 'Around thirty digital heroes, all based in Vevey.',
   },
 ];
+
+// The year of the first save point: when the studio was founded
+export const founded = history[0].year;

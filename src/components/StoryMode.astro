@@ -5,8 +5,8 @@
 // A save point with a rename (2019) glitches from the old name to the new one when it lights up.
 import { worldLabel } from '../data/worlds';
 import { history } from '../data/history';
+import { pad2 } from '../lib/format';
 
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="story" class="story" aria-labelledby="story-title">
@@ -23,7 +23,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <li class="save">
           <span class="marker" aria-hidden="true"></span>
           <p class="hud save-label" aria-hidden="true">
-            Save {pad(i + 1)} <span class="saved">· Saved</span>
+            Save {pad2(i + 1)} <span class="saved">· Saved</span>
           </p>
           <h3 class="save-title">
             <span class="year">{s.year}</span>

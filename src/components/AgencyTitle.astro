@@ -1,15 +1,13 @@
 ---
 // Agency page title card: the "making-of" opening, like a chapter card in a game.
 // The save file shows real facts: founding year (first save point), base, crew size.
-import { history } from '../data/history';
-import { team } from '../data/team';
+import { founded } from '../data/history';
+import { crew } from '../data/team';
 
-const founded = history[0].year;
-const crew = team.filter((m) => !m.special).length;
 const saveFile = [
   { label: 'Since', value: String(founded) },
   { label: 'Base', value: 'Vevey' },
-  { label: 'Crew', value: String(crew) },
+  { label: 'Crew', value: String(crew.length) },
 ];
 ---
 
@@ -153,9 +151,6 @@ const saveFile = [
   .title-continue:focus-visible {
     background: var(--amber);
     color: var(--ink);
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {

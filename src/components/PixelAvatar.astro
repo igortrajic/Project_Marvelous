@@ -4,6 +4,7 @@
 // rows: hand-drawn avatar (e.g. Pocket); otherwise it is generated from the name.
 // locked: drawn as a dark silhouette.
 import { avatarFor } from '../lib/avatar';
+import { pixelRuns } from '../lib/pixels';
 
 interface Props {
   name: string;
@@ -36,18 +37,8 @@ const fills: Record<string, string> = {
 const fillOf = (c: string) => (locked ? 'var(--ink-3)' : fills[c] ?? 'var(--amber)');
 const background = locked ? 'var(--ink)' : BG[generated.bgTone];
 
-// Merge same-color pixels next to each other into one rect (fewer SVG nodes)
-const runs = grid.flatMap((row, y) => {
-  const out: { x: number; y: number; w: number; fill: string }[] = [];
-  [...row].forEach((c, x) => {
-    if (c === '.') return;
-    const fill = fillOf(c);
-    const last = out.at(-1);
-    if (last && last.fill === fill && last.x + last.w === x) last.w++;
-    else out.push({ x, y, w: 1, fill });
-  });
-  return out;
-});
+// Same-color pixels next to each other become one rect; '.' cells are empty
+const runs = pixelRuns(12, 12, (x, y) => (grid[y][x] === '.' ? '' : fillOf(grid[y][x])), '');
 ---
 
 <svg
@@ -58,7 +49,7 @@ const runs = grid.flatMap((row, y) => {
   focusable="false"
   style={`background: ${background}`}
 >
-  {runs.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+  {runs.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.key} />)}
 </svg>
 
 <style>

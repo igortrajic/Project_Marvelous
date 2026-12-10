@@ -3,6 +3,7 @@
 //  - a world label ("WORLD 02 / 05 · PROJECTS") that follows the section on screen
 //  - a pixel progress bar showing how far down the page you are
 // Both are visual helpers only (hidden from screen readers: the page headings already say where you are).
+import { pad2 } from '../lib/format';
 import type { World } from '../data/worlds';
 
 interface Props {
@@ -10,12 +11,11 @@ interface Props {
 }
 const { worlds } = Astro.props;
 const worldCount = worlds.filter((w) => w.num !== null).length;
-const pad = (n: number) => String(n).padStart(2, '0');
 const first = worlds[0];
 ---
 
-<p class="world hud" aria-hidden="true" data-worlds={JSON.stringify(worlds)} data-count={pad(worldCount)}>
-  <span class="world-num">{first.num === null ? 'Start' : `World ${pad(first.num)} / ${pad(worldCount)}`}</span>
+<p class="world hud" aria-hidden="true" data-worlds={JSON.stringify(worlds)} data-count={pad2(worldCount)}>
+  <span class="world-num">{first.num === null ? 'Start' : `World ${pad2(first.num)} / ${pad2(worldCount)}`}</span>
   <span class="world-name">{first.name}</span>
 </p>
 
@@ -101,6 +101,7 @@ const first = worlds[0];
 
 <script>
   import { gsap, reduceMotion } from '../scripts/motion';
+  import { pad2 } from '../lib/format';
   import type { World } from '../data/worlds';
 
   const label = document.querySelector<HTMLElement>('.world')!;
@@ -111,7 +112,7 @@ const first = worlds[0];
 
   // ---------- World label: follow the section in the middle of the screen ----------
   function show(world: World) {
-    const text = world.num === null ? (world.id === 'top' ? 'Start' : 'The end') : `World ${String(world.num).padStart(2, '0')} / ${count}`;
+    const text = world.num === null ? (world.id === 'top' ? 'Start' : 'The end') : `World ${pad2(world.num)} / ${count}`;
     if (num.textContent === text) return;
     num.textContent = text;
     name.textContent = world.name;

@@ -2,11 +2,11 @@
 // "Cartridges": the projects on a sideways shelf.
 // Native horizontal scroll with snapping (swipe, trackpad, keyboard), plus
 // prev/next buttons, a counter, mouse drag and a 3D tilt on hover (added by JS).
+import { pad2 } from '../lib/format';
 import { worldLabel } from '../data/worlds';
 import { projects } from '../data/projects';
 import CartridgeArt from './CartridgeArt.astro';
 
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="projects" class="projects" aria-labelledby="projects-title">
@@ -18,7 +18,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <div class="controls">
       <p class="counter" aria-hidden="true">
-        <span class="counter-current">01</span> / {pad(projects.length)}
+        <span class="counter-current">01</span> / {pad2(projects.length)}
       </p>
       <button class="nav-btn prev" aria-label="Previous projects" aria-controls="shelf">◀</button>
       <button class="nav-btn next" aria-label="Next projects" aria-controls="shelf">▶</button>
@@ -38,7 +38,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 ) : (
                   <CartridgeArt pattern={p.art.pattern} colors={p.art.colors} />
                 )}
-                <span class="no" aria-hidden="true">No.{pad(i + 1)}</span>
+                <span class="no" aria-hidden="true">No.{pad2(i + 1)}</span>
               </div>
               <p class="tag">{p.tag}</p>
               <h3 class="client">
@@ -74,6 +74,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <style>
   .projects {
+    --blink-low: 0.3; /* softer blink in this section (global @keyframes blink) */
     --container: 82rem;
     padding-block: clamp(4rem, 8vw, 7rem);
   }
@@ -351,9 +352,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     opacity: 1;
     animation: blink 1s steps(1) infinite;
   }
-  @keyframes blink {
-    50% { opacity: 0.3; }
-  }
 
   /* "See all" cartridge */
   .more {
@@ -396,6 +394,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <script>
   import { gsap, reduceMotion } from '../scripts/motion';
+  import { pad2 } from '../lib/format';
 
   const section = document.querySelector<HTMLElement>('#projects')!;
   const shelf = section.querySelector<HTMLElement>('.shelf')!;
@@ -428,7 +427,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       : Math.min(Math.round(shelf.scrollLeft / step()) + 1, projectCount);
     if (index !== shown) {
       shown = index;
-      current.textContent = String(index).padStart(2, '0');
+      current.textContent = pad2(index);
       if (!reduceMotion) gsap.fromTo(current, { yPercent: -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.2, ease: 'steps(3)' });
     }
   }

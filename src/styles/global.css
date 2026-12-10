@@ -154,6 +154,11 @@ a {
   image-rendering: pixelated;
 }
 
+/* Shared HUD blink (cursors, arrows, "Press start"). A section can blink softer with --blink-low. */
+@keyframes blink {
+  50% { opacity: var(--blink-low, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

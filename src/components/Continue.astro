@@ -35,6 +35,7 @@ const BLOCKS = 10;
 
 <style>
   .continue {
+    --blink-low: 0.4; /* softer blink in this section (global @keyframes blink) */
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -114,9 +115,6 @@ const BLOCKS = 10;
   }
   .continue.is-over .status {
     color: var(--red);
-  }
-  @keyframes blink {
-    50% { opacity: 0.4; }
   }
 
   .sub {

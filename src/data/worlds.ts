@@ -1,6 +1,7 @@
 // Each page's sections, in order, as shown in the header's world label and in each section's kicker.
 // id = the section's id in the page. The world number comes from the order: reorder the list, the numbers follow.
 // bookend = the title screen and credits, which get no number.
+import { pad2 } from '../lib/format';
 
 export interface World {
   id: string;
@@ -43,5 +44,5 @@ export const agencyWorlds = numbered([
 export function worldLabel(id: string): string {
   const world = [...homeWorlds, ...agencyWorlds].find((w) => w.id === id && w.num !== null);
   if (!world) throw new Error(`worldLabel: no numbered world with id "${id}" in src/data/worlds.ts`);
-  return `World ${String(world.num).padStart(2, '0')}`;
+  return `World ${pad2(world.num!)}`;
 }

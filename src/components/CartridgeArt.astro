@@ -3,6 +3,7 @@
 // The grid is 24 x 16 cells. Each cell gets a color key (bg, a, b, c, d),
 // then runs of the same color are merged into one <rect> to keep the HTML small.
 import type { ArtPattern, Project } from '../data/projects';
+import { pixelRuns } from '../lib/pixels';
 
 interface Props {
   pattern: ArtPattern;
@@ -90,18 +91,8 @@ const painters: Record<ArtPattern, (x: number, y: number) => Key> = {
   },
 };
 
-const paint = painters[pattern];
-const rects: { x: number; y: number; w: number; key: Key }[] = [];
-for (let y = 0; y < H; y++) {
-  let x = 0;
-  while (x < W) {
-    const key = paint(x, y);
-    let w = 1;
-    while (x + w < W && paint(x + w, y) === key) w++;
-    if (key !== 'bg') rects.push({ x, y, w, key });
-    x += w;
-  }
-}
+// The background is drawn once as a full rect, so 'bg' cells are left out
+const rects = pixelRuns(W, H, painters[pattern], 'bg');
 
 // One <img> with the SVG inside a data URL, instead of ~140 <rect> elements per cartridge
 // in the page: the browser's page structure (DOM) stays small.

@@ -4,10 +4,9 @@
 // Bonus row, outside the filter: a locked character (always shown) and a secret one (the Konami code unlocks it).
 // Without JS the filter stays hidden, the whole crew is shown, and the secret stays secret.
 import { worldLabel } from '../data/worlds';
-import { team, crewClasses } from '../data/team';
+import { team, crew, crewClasses } from '../data/team';
 import PixelAvatar from './PixelAvatar.astro';
 
-const crew = team.filter((m) => !m.special);
 const bonus = team.filter((m) => m.special);
 const classLabel = Object.fromEntries(crewClasses.map((c) => [c.id, c.label]));
 const filters = [

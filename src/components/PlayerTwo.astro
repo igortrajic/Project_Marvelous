@@ -4,10 +4,9 @@
 // No job listings: the button opens an email with a ready subject, LinkedIn is the second option.
 import { worldLabel } from '../data/worlds';
 import { contact } from '../data/contact';
-import { team } from '../data/team';
+import { crew } from '../data/team';
 import PixelAvatar from './PixelAvatar.astro';
 
-const crew = team.filter((m) => !m.special);
 const lobby = crew.slice(0, 3); // a few faces for the P1 slot (decorative)
 const linkedin = contact.socials.find((s) => s.label === 'LinkedIn');
 const applyHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.applySubject)}`;
@@ -219,9 +218,6 @@ const applyHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.
     color: var(--muted);
   }
 
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .blink,
     .apply .arrow {

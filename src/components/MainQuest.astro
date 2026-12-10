@@ -3,10 +3,9 @@
 // The quest is never "complete": its status stays "in progress" since the founding year.
 import { worldLabel } from '../data/worlds';
 import { quest } from '../data/quest';
-import { history } from '../data/history';
+import { founded } from '../data/history';
+import { pad2 } from '../lib/format';
 
-const since = history[0].year;
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section id="quest" class="quest" aria-labelledby="quest-title">
@@ -16,7 +15,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <header class="log-head">
       <p class="hud log-label">Quest log</p>
       <p class="hud log-status">
-        <span class="dot" aria-hidden="true"></span>In progress since {since}
+        <span class="dot" aria-hidden="true"></span>In progress since {founded}
       </p>
     </header>
 
@@ -27,7 +26,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <ol class="objectives">
       {quest.objectives.map((o, i) => (
         <li class="objective">
-          <span class="num" aria-hidden="true">{pad(i + 1)}</span>
+          <span class="num" aria-hidden="true">{pad2(i + 1)}</span>
           <div>
             <h4 class="obj-title">{o.title}</h4>
             <p class="obj-text">{o.text}</p>
@@ -161,9 +160,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--amber);
   }
 
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .dot {
       animation: none;
