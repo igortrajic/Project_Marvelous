@@ -1,0 +1,229 @@
+---
+// Character select: the crew as a grid of character cards, with a filter by class (content in src/data/team.ts).
+// Step 1: grid + filter. Avatars are placeholders (initials); the locked and secret cards come in step 2.
+// Without JS the filter stays hidden and the whole crew is shown.
+import { team, crewClasses } from '../data/team';
+
+const crew = team.filter((m) => !m.special);
+const classLabel = Object.fromEntries(crewClasses.map((c) => [c.id, c.label]));
+const filters = [
+  { id: 'all', label: 'All', count: crew.length },
+  ...crewClasses.map((c) => ({ ...c, count: crew.filter((m) => m.crewClass === c.id).length })),
+];
+const initials = (name: string) =>
+  name.split(/[\s-]+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase();
+---
+
+<section id="crew" class="crew" aria-labelledby="crew-title">
+  <header class="crew-head">
+    <p class="hud kicker">World 03 <span aria-hidden="true">·</span> Character select</p>
+    <h2 id="crew-title" class="title">Choose your crew</h2>
+    <p class="sub">
+      {crew.length} digital heroes in Vevey. Pick a class to see who plays it.
+    </p>
+  </header>
+
+  <div class="filter" role="group" aria-label="Filter the crew by class" hidden>
+    {filters.map((f) => (
+      <button type="button" class="filter-btn hud" data-filter={f.id} aria-pressed={f.id === 'all' ? 'true' : 'false'}>
+        {f.label} <span class="filter-count">{f.count}</span>
+      </button>
+    ))}
+  </div>
+  <p class="sr-only" aria-live="polite" data-crew-status></p>
+
+  <ul class="grid">
+    {crew.map((m) => (
+      <li class="card" data-class={m.crewClass}>
+        <div class="avatar" aria-hidden="true">{initials(m.name)}</div>
+        <h3 class="name">{m.name}</h3>
+        <p class="role">{m.role}</p>
+        <p class="hud class-tag">{classLabel[m.crewClass]}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .crew {
+    padding: 6rem var(--gutter);
+  }
+
+  .crew-head {
+    max-width: 72rem;
+    margin: 0 auto 2rem;
+  }
+  .kicker {
+    margin: 0 0 1rem;
+    color: var(--amber);
+  }
+  .title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+    line-height: 1;
+  }
+  .sub {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: var(--step-1);
+  }
+
+  /* Filter: a row of HUD buttons, the pressed one lit */
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: 72rem;
+    margin: 0 auto 2rem;
+  }
+  .filter[hidden] {
+    display: none;
+  }
+  .filter-btn {
+    padding: 0.6rem 0.9rem;
+    color: var(--cream);
+    background: var(--ink-2);
+    border: 2px solid var(--ink-3);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .filter-count {
+    color: var(--muted);
+  }
+  .filter-btn:hover {
+    border-color: var(--amber);
+  }
+  .filter-btn[aria-pressed='true'] {
+    color: var(--ink);
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .filter-btn[aria-pressed='true'] .filter-count {
+    color: var(--ink);
+  }
+
+  /* Grid of character cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 1rem;
+    background: var(--ink-2);
+    border: 2px solid var(--ink-3);
+    transition: border-color 0.15s, translate 0.15s;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  /* Hover: the card is "selected", like a cursor in a character select screen */
+  .card:hover {
+    border-color: var(--amber);
+    translate: 0 -3px;
+  }
+  .card:hover::after {
+    content: 'P1';
+    position: absolute;
+    top: -0.7rem;
+    right: 0.75rem;
+    padding: 0.2rem 0.35rem;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--ink);
+    background: var(--amber);
+  }
+
+  /* Placeholder avatar (replaced by pixel avatars in step 2) */
+  .avatar {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-pixel);
+    font-size: 1.5rem;
+    color: var(--amber);
+    background: var(--ink);
+    border: 2px solid var(--ink-3);
+  }
+
+  .name {
+    margin: 0;
+    font-size: var(--step-0);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .role {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  .class-tag {
+    margin: 0.4rem 0 0;
+    font-size: 0.65rem;
+    color: var(--amber);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover {
+      translate: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap, ScrollTrigger, reduceMotion } from '../scripts/motion';
+
+  const section = document.querySelector<HTMLElement>('.crew')!;
+  const filter = section.querySelector<HTMLElement>('.filter')!;
+  const buttons = [...filter.querySelectorAll<HTMLButtonElement>('.filter-btn')];
+  const cards = [...section.querySelectorAll<HTMLElement>('.card')];
+  const status = section.querySelector<HTMLElement>('[data-crew-status]')!;
+
+  // The filter only makes sense with JS, so it's shown here
+  filter.hidden = false;
+
+  function applyFilter(id: string, label: string) {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    const shown = cards.filter((card) => {
+      const match = id === 'all' || card.dataset.class === id;
+      card.hidden = !match;
+      return match;
+    });
+    status.textContent = id === 'all' ? `Showing the whole crew: ${shown.length}` : `Showing ${label}: ${shown.length}`;
+
+    // The page got shorter or longer: let the scroll animations below re-measure
+    ScrollTrigger.refresh();
+
+    if (!reduceMotion) {
+      gsap.fromTo(shown, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, stagger: 0.02, ease: 'steps(3)', clearProps: 'all' });
+    }
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => applyFilter(b.dataset.filter!, b.firstChild!.textContent!.trim())),
+  );
+
+  // First appearance: cards load in like a select screen filling up
+  if (!reduceMotion) {
+    gsap.from(cards, {
+      opacity: 0,
+      y: 16,
+      duration: 0.3,
+      stagger: 0.03,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: section.querySelector('.grid'), start: 'top 80%', once: true },
+    });
+  }
+</script>

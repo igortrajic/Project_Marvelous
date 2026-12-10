@@ -7,6 +7,7 @@ import Credits from '../components/Credits.astro';
 import AgencyTitle from '../components/AgencyTitle.astro';
 import MainQuest from '../components/MainQuest.astro';
 import StoryMode from '../components/StoryMode.astro';
+import CharacterSelect from '../components/CharacterSelect.astro';
 import { agencyWorlds } from '../data/worlds';
 ---
 
@@ -22,8 +23,7 @@ import { agencyWorlds } from '../data/worlds';
 
     <StoryMode />
 
-    <!-- Character select: the team (src/data/team.ts) -->
-    <section id="crew" class="placeholder" aria-label="The crew"></section>
+    <CharacterSelect />
 
     <!-- Player 2 wanted: join the team -->
     <section id="join" class="placeholder" aria-label="Join the crew"></section>
