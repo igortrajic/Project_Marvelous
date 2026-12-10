@@ -4,6 +4,8 @@ export interface SavePoint {
   year: number;
   title: string;
   text: string;
+  // Optional name change shown at this save point (2019: the glitch from Creatives to Marvelous Digital)
+  rename?: { from: string; to: string };
 }
 
 export const history: SavePoint[] = [
@@ -21,6 +23,7 @@ export const history: SavePoint[] = [
     year: 2019,
     title: 'Evolution: Marvelous Digital',
     text: 'Advertising gives way to digital and tech. Creatives becomes Marvelous Digital.',
+    rename: { from: 'Creatives', to: 'Marvelous Digital' },
   },
   {
     year: 2026,
