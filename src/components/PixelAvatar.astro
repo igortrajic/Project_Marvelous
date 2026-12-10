@@ -1,5 +1,5 @@
 ---
-// Draws a 12x12 pixel avatar as SVG (see src/lib/avatar.ts for the letters).
+// Draws a pixel avatar as SVG; the letters are explained in src/lib/avatar.ts. Generated avatars are 12x12; hand-drawn ones can be any size.
 // Colors come from the palette tokens only, so the secret palette changes the avatars too.
 // rows: hand-drawn avatar (e.g. Pocket); otherwise it is generated from the name.
 // locked: drawn as a dark silhouette.
@@ -38,12 +38,14 @@ const fillOf = (c: string) => (locked ? 'var(--ink-3)' : fills[c] ?? 'var(--ambe
 const background = locked ? 'var(--ink)' : BG[generated.bgTone];
 
 // Same-color pixels next to each other become one rect; '.' cells are empty
-const runs = pixelRuns(12, 12, (x, y) => (grid[y][x] === '.' ? '' : fillOf(grid[y][x])), '');
+const width = grid[0].length;
+const height = grid.length;
+const runs = pixelRuns(width, height, (x, y) => (grid[y][x] === '.' ? '' : fillOf(grid[y][x])), '');
 ---
 
 <svg
   class="pixel-avatar"
-  viewBox="0 0 12 12"
+  viewBox={`0 0 ${width} ${height}`}
   shape-rendering="crispEdges"
   aria-hidden="true"
   focusable="false"
