@@ -1,17 +1,18 @@
 ---
 // Character select: the crew as a grid of character cards, with a filter by class (content in src/data/team.ts).
-// Step 1: grid + filter. Avatars are placeholders (initials); the locked and secret cards come in step 2.
-// Without JS the filter stays hidden and the whole crew is shown.
+// Avatars are generated pixel characters (src/lib/avatar.ts), not portraits.
+// Bonus row, outside the filter: a locked character (always shown) and a secret one (the Konami code unlocks it).
+// Without JS the filter stays hidden, the whole crew is shown, and the secret stays secret.
 import { team, crewClasses } from '../data/team';
+import PixelAvatar from './PixelAvatar.astro';
 
 const crew = team.filter((m) => !m.special);
+const bonus = team.filter((m) => m.special);
 const classLabel = Object.fromEntries(crewClasses.map((c) => [c.id, c.label]));
 const filters = [
   { id: 'all', label: 'All', count: crew.length },
   ...crewClasses.map((c) => ({ ...c, count: crew.filter((m) => m.crewClass === c.id).length })),
 ];
-const initials = (name: string) =>
-  name.split(/[\s-]+/).map((part) => part[0]).slice(0, 2).join('').toUpperCase();
 ---
 
 <section id="crew" class="crew" aria-labelledby="crew-title">
@@ -32,16 +33,36 @@ const initials = (name: string) =>
   </div>
   <p class="sr-only" aria-live="polite" data-crew-status></p>
 
-  <ul class="grid">
+  <ul class="grid grid-main">
     {crew.map((m) => (
       <li class="card" data-class={m.crewClass}>
-        <div class="avatar" aria-hidden="true">{initials(m.name)}</div>
+        <div class="avatar"><PixelAvatar name={m.name} rows={m.avatar} /></div>
         <h3 class="name">{m.name}</h3>
         <p class="role">{m.role}</p>
         <p class="hud class-tag">{classLabel[m.crewClass]}</p>
       </li>
     ))}
   </ul>
+
+  <div class="bonus">
+    <p class="hud bonus-label">Bonus characters</p>
+    <ul class="grid grid-bonus">
+      {bonus.map((m) => (
+        <li
+          class:list={['card', { 'is-locked': m.special === 'locked', 'is-secret': m.special === 'secret' }]}
+          hidden={m.special === 'secret'}
+        >
+          <div class="avatar">
+            <PixelAvatar name={m.name} rows={m.avatar} locked={m.special === 'locked'} />
+            {m.special === 'locked' && <span class="lock" aria-hidden="true"></span>}
+          </div>
+          <h3 class="name">{m.name}</h3>
+          <p class="role">{m.role}</p>
+          <p class="hud class-tag">{m.special === 'locked' ? 'Locked character' : 'Secret character'}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 
 <style>
@@ -144,16 +165,9 @@ const initials = (name: string) =>
     background: var(--amber);
   }
 
-  /* Placeholder avatar (replaced by pixel avatars in step 2) */
   .avatar {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
+    position: relative;
     margin-bottom: 0.5rem;
-    font-family: var(--font-pixel);
-    font-size: 1.5rem;
-    color: var(--amber);
-    background: var(--ink);
     border: 2px solid var(--ink-3);
   }
 
@@ -175,6 +189,70 @@ const initials = (name: string) =>
     color: var(--amber);
   }
 
+  /* Bonus row */
+  .bonus {
+    max-width: 72rem;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 2px dashed var(--ink-3);
+  }
+  .bonus-label {
+    margin: 0 0 1rem;
+    color: var(--muted);
+  }
+
+  /* Locked: grey silhouette with a pixel padlock */
+  .is-locked .name,
+  .is-locked .class-tag {
+    color: var(--muted);
+  }
+  .is-locked:hover {
+    border-color: var(--ink-3);
+    translate: none;
+  }
+  .is-locked:hover::after {
+    content: 'Locked';
+    color: var(--cream);
+    background: var(--ink-3);
+  }
+  .lock {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -30%;
+    width: 30%;
+    aspect-ratio: 1;
+    background: var(--muted);
+    box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--ink) 30%, transparent);
+  }
+  .lock::before {
+    /* Shackle */
+    content: '';
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 100%;
+    height: 60%;
+    border: 5px solid var(--muted);
+    border-bottom: 0;
+  }
+
+  /* Secret: amber frame once unlocked */
+  .is-secret {
+    border-color: var(--amber);
+    box-shadow: var(--glow);
+  }
+  .is-secret.is-new::after {
+    content: 'New!';
+    position: absolute;
+    top: -0.7rem;
+    right: 0.75rem;
+    padding: 0.2rem 0.35rem;
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--ink);
+    background: var(--amber);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .card:hover {
       translate: none;
@@ -184,11 +262,13 @@ const initials = (name: string) =>
 
 <script>
   import { gsap, ScrollTrigger, reduceMotion } from '../scripts/motion';
+  import { playStatic } from '../scripts/tv-static';
 
   const section = document.querySelector<HTMLElement>('.crew')!;
   const filter = section.querySelector<HTMLElement>('.filter')!;
   const buttons = [...filter.querySelectorAll<HTMLButtonElement>('.filter-btn')];
-  const cards = [...section.querySelectorAll<HTMLElement>('.card')];
+  const cards = [...section.querySelectorAll<HTMLElement>('.grid-main .card')];
+  const secret = section.querySelector<HTMLElement>('.is-secret');
   const status = section.querySelector<HTMLElement>('[data-crew-status]')!;
 
   // The filter only makes sense with JS, so it's shown here
@@ -214,6 +294,20 @@ const initials = (name: string) =>
   buttons.forEach((b) =>
     b.addEventListener('click', () => applyFilter(b.dataset.filter!, b.firstChild!.textContent!.trim())),
   );
+
+  // The Konami code (src/scripts/konami.ts) unlocks the secret character. Once unlocked, it stays.
+  document.addEventListener('secret:unlock', () => {
+    if (!secret || !secret.hidden) return;
+    secret.hidden = false;
+    secret.classList.add('is-new');
+    status.textContent = `New character unlocked: ${secret.querySelector('.name')?.textContent}`;
+    ScrollTrigger.refresh();
+    if (!reduceMotion) {
+      playStatic(secret.querySelector<HTMLElement>('.avatar')!, 600);
+      gsap.fromTo(secret, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(3)', clearProps: 'transform,opacity' });
+    }
+    window.setTimeout(() => secret.classList.remove('is-new'), 6000);
+  });
 
   // First appearance: cards load in like a select screen filling up
   if (!reduceMotion) {

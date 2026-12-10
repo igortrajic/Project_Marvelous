@@ -1,0 +1,71 @@
+---
+// Draws a 12x12 pixel avatar as SVG (see src/lib/avatar.ts for the letters).
+// Colors come from the palette tokens only, so the secret palette changes the avatars too.
+// rows: hand-drawn avatar (e.g. Pocket); otherwise it is generated from the name.
+// locked: drawn as a dark silhouette.
+import { avatarFor } from '../lib/avatar';
+
+interface Props {
+  name: string;
+  rows?: string[];
+  locked?: boolean;
+}
+const { name, rows, locked = false } = Astro.props;
+
+const generated = avatarFor(name);
+const grid = rows ?? generated.rows;
+
+const HAIR = ['var(--amber)', 'var(--red)', 'var(--muted)', 'var(--ink-soft)'];
+const SHIRT = ['var(--amber)', 'var(--amber-soft)', 'var(--red)', 'var(--muted)'];
+const BG = [8, 14, 20].map((p) => `color-mix(in srgb, var(--amber) ${p}%, var(--ink))`);
+
+const fills: Record<string, string> = {
+  h: HAIR[generated.hairTone],
+  s: 'color-mix(in srgb, var(--cream) 85%, var(--amber))',
+  e: 'var(--ink)',
+  g: 'var(--ink)',
+  m: 'var(--ink)',
+  b: SHIRT[generated.shirtTone],
+  c: 'var(--cream)',
+  // Extra letters for hand-drawn avatars: fur, light fur, nose, tongue
+  f: 'var(--amber)',
+  l: 'var(--amber-soft)',
+  n: 'var(--ink)',
+  t: 'var(--red)',
+};
+const fillOf = (c: string) => (locked ? 'var(--ink-3)' : fills[c] ?? 'var(--amber)');
+const background = locked ? 'var(--ink)' : BG[generated.bgTone];
+
+// Merge same-color pixels next to each other into one rect (fewer SVG nodes)
+const runs = grid.flatMap((row, y) => {
+  const out: { x: number; y: number; w: number; fill: string }[] = [];
+  [...row].forEach((c, x) => {
+    if (c === '.') return;
+    const fill = fillOf(c);
+    const last = out.at(-1);
+    if (last && last.fill === fill && last.x + last.w === x) last.w++;
+    else out.push({ x, y, w: 1, fill });
+  });
+  return out;
+});
+---
+
+<svg
+  class="pixel-avatar"
+  viewBox="0 0 12 12"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+  style={`background: ${background}`}
+>
+  {runs.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+</svg>
+
+<style>
+  .pixel-avatar {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+</style>

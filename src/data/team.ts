@@ -8,6 +8,8 @@ export interface Member {
   role: string;
   crewClass: CrewClass;
   special?: 'locked' | 'secret';
+  // Hand-drawn 12x12 avatar (letters in src/lib/avatar.ts and PixelAvatar.astro); otherwise generated from the name
+  avatar?: string[];
 }
 
 export const crewClasses: { id: CrewClass; label: string }[] = [
@@ -50,5 +52,24 @@ export const team: Member[] = [
   { name: 'Stanislav Petrov', role: 'Junior Developer', crewClass: 'tech' },
   { name: 'Dmytro Soia', role: 'Junior Developer', crewClass: 'tech' },
   // Their mascot: a secret character, revealed by the Konami code
-  { name: 'Pocket', role: 'Chief Happiness Officer', crewClass: 'support', special: 'secret' },
+  {
+    name: 'Pocket',
+    role: 'Chief Happiness Officer',
+    crewClass: 'support',
+    special: 'secret',
+    avatar: [
+      '............',
+      '.ff......ff.',
+      '.fff....fff.',
+      '.ffllllllff.',
+      '..llllllll..',
+      '..lellllel..',
+      '..llllllll..',
+      '...llnnll...',
+      '...llllll...',
+      '....lnnl....',
+      '.....tt.....',
+      '............',
+    ],
+  },
 ];
