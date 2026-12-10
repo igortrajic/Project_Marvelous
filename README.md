@@ -17,7 +17,6 @@ Scoreboard numbers in `src/components/Hero.astro` are placeholders.
 
 ## Docs
 
-- **Full documentation (what I built and why): `docs/documentation.md`**
 - What v1 is: `docs/contract.md`
 - Decisions and why: `docs/decision-log.md`
 - Glossary (Level, Boss, Loot…): `CONTEXT.md`
