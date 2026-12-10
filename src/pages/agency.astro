@@ -1,0 +1,50 @@
+---
+// The agency page ("The crew"): if the homepage is the game, this page is its making-of.
+// Foundation only: each section below is a placeholder, built one at a time.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Credits from '../components/Credits.astro';
+import { agencyWorlds } from '../data/worlds';
+---
+
+<Base
+  title="Marvelous · The crew"
+  description="Meet Marvelous, a digital studio in Vevey since 1998: our story and the crew behind our websites, apps and content."
+>
+  <Header worlds={agencyWorlds} />
+  <main id="main">
+    <!-- Title card: "Who are we?" -->
+    <section id="top" class="placeholder" aria-labelledby="agency-title">
+      <h1 id="agency-title">Who are we?</h1>
+      <p>We build tailor-made digital worlds for you.</p>
+    </section>
+
+    <!-- Main quest: the mission -->
+    <section id="quest" class="placeholder" aria-label="Our mission"></section>
+
+    <!-- Story mode: history as save points (src/data/history.ts) -->
+    <section id="story" class="placeholder" aria-label="Our story"></section>
+
+    <!-- Character select: the team (src/data/team.ts) -->
+    <section id="crew" class="placeholder" aria-label="The crew"></section>
+
+    <!-- Player 2 wanted: join the team -->
+    <section id="join" class="placeholder" aria-label="Join the crew"></section>
+  </main>
+
+  <Credits />
+</Base>
+
+<style>
+  /* Temporary: gives the empty sections some height while they're being built */
+  .placeholder {
+    min-height: 60vh;
+    padding: calc(var(--header-h) + 3rem) var(--gutter) 3rem;
+    border-bottom: 1px dashed var(--ink-3);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--step-hero);
+    line-height: 1;
+  }
+</style>

@@ -3,8 +3,13 @@
 //  - a world label ("WORLD 02 / 05 · PROJECTS") that follows the section on screen
 //  - a pixel progress bar showing how far down the page you are
 // Both are visual helpers only (hidden from screen readers: the page headings already say where you are).
-import { worlds, worldCount } from '../data/worlds';
+import type { World } from '../data/worlds';
 
+interface Props {
+  worlds: World[];
+}
+const { worlds } = Astro.props;
+const worldCount = worlds.filter((w) => w.num !== null).length;
 const pad = (n: number) => String(n).padStart(2, '0');
 const first = worlds[0];
 ---

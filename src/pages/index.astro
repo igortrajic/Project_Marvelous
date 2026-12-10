@@ -8,13 +8,14 @@ import Articles from '../components/Articles.astro';
 import Clients from '../components/Clients.astro';
 import Continue from '../components/Continue.astro';
 import Credits from '../components/Credits.astro';
+import { homeWorlds } from '../data/worlds';
 ---
 
 <Base
   title="Marvelous · Press start"
   description="Swiss digital studio in Vevey: websites, apps and content, designed, built and looked after by one crew."
 >
-  <Header />
+  <Header worlds={homeWorlds} />
   <main id="main">
     <Hero />
 

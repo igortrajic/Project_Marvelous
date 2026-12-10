@@ -1,14 +1,23 @@
 ---
 import { contact } from '../data/contact';
 import WorldTracker from './WorldTracker.astro';
+import type { World } from '../data/worlds';
 // Top HUD bar. On small screens the menu opens as a "PAUSED" screen.
+
+interface Props {
+  worlds: World[];
+}
+const { worlds } = Astro.props;
+
+// Full paths, so the links also work from the agency page
 const links = [
-  { label: 'The agency', href: '#' },
-  { label: 'Services', href: '#level-select' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Blog', href: '#articles' },
-  { label: 'Contact', href: '#continue' },
+  { label: 'The agency', href: '/agency' },
+  { label: 'Services', href: '/#level-select' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Blog', href: '/#articles' },
+  { label: 'Contact', href: '/#continue' },
 ];
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="hud-bar">
@@ -17,7 +26,7 @@ const links = [
     <span class="logo-word">Marvelous</span><span class="sr-only">, home</span>
   </a>
 
-  <WorldTracker />
+  <WorldTracker worlds={worlds} />
 
   <button class="menu-toggle hud" aria-expanded="false" aria-controls="site-nav">
     <span class="menu-toggle-label">Menu</span>
@@ -27,7 +36,7 @@ const links = [
     <p class="paused hud" aria-hidden="true">— Paused —</p>
     <ul>
       {links.map((l) => (
-        <li><a href={l.href}>{l.label}</a></li>
+        <li><a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a></li>
       ))}
     </ul>
     <div class="nav-extra">
@@ -158,6 +167,10 @@ const links = [
   .nav ul a:hover::before,
   .nav ul a:focus-visible::before {
     opacity: 1;
+  }
+  /* The page you're on */
+  .nav ul a[aria-current='page'] {
+    color: var(--amber);
   }
 
   .nav-extra {

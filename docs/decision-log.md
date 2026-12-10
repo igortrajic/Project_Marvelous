@@ -37,3 +37,5 @@
 **Small effects now, mini-game at the end.** I'll add three small effects that fit the theme: a pixel cursor trail, a coin burst on the contact button, and TV static between levels. A secret mini-game is planned for the end, only if there's time, so it never puts the main page at risk.
 
 **A Konami code that unlocks a secret palette.** Typing ↑↑↓↓←→←→BA (or tapping the world label 5 times on a phone) turns the site into an old green phosphor monitor, and the same code switches back. I chose a palette switch because it's a real reward for curious visitors but can't break anything: it only changes the color tokens, and it passes the same contrast checks as the main palette.
+
+**A second page: the agency, as "the crew".** If the homepage is the game, the agency page is the making-of: their history becomes save points and their team becomes a character select. I use the team's real names and roles, because they're public and the page is about real people, but I draw pixel avatars instead of using their photos, so the style stays consistent and I don't copy their images.
