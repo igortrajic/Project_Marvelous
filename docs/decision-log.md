@@ -1,7 +1,5 @@
 # Decision log: Marvelous homepage redesign
 
-## Day 1 (December 9, 2026)
-
 **Stay close to Marvelous.** I'm redesigning *their* page, so I kept their name, their sections and their colors and fonts. I changed the experience, not the identity.
 
 **Concept: the agency as a game studio ("Arcade Studio").** Their dark background with one glowing amber color already felt like an arcade screen. Turning the visit into a game makes the page memorable and playful, which suits a digital agency. The order of the sections stays the same, so the visitor's path doesn't change. I keep the retro style to small details, so it still looks like a premium agency and not a gaming site.
