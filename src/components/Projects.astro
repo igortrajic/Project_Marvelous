@@ -396,7 +396,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <script>
   import { gsap, reduceMotion } from '../scripts/motion';
 
-  const section = document.querySelector<HTMLElement>('.projects')!;
+  const section = document.querySelector<HTMLElement>('#projects')!;
   const shelf = section.querySelector<HTMLElement>('.shelf')!;
   const slots = [...shelf.querySelectorAll<HTMLElement>('.slot')];
   const prev = section.querySelector<HTMLButtonElement>('.prev')!;

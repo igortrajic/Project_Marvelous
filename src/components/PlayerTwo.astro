@@ -232,7 +232,7 @@ const applyHref = `mailto:${contact.email}?subject=${encodeURIComponent(contact.
 <script>
   import { gsap, reduceMotion } from '../scripts/motion';
 
-  const section = document.querySelector<HTMLElement>('.join')!;
+  const section = document.querySelector<HTMLElement>('#join')!;
   const $ = (sel: string) => section.querySelectorAll(sel);
 
   if (!reduceMotion) {

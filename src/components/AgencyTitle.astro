@@ -35,7 +35,7 @@ const saveFile = [
       ))}
     </dl>
 
-    <a class="continue" href="#quest">
+    <a class="title-continue" href="#quest">
       <span class="arrow" aria-hidden="true">▸</span>
       <span>Continue</span>
     </a>
@@ -134,7 +134,7 @@ const saveFile = [
     color: var(--amber-soft);
   }
 
-  .continue {
+  .title-continue {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
@@ -146,11 +146,11 @@ const saveFile = [
     border: 2px solid currentColor;
     transition: background 0.15s, color 0.15s;
   }
-  .continue .arrow {
+  .title-continue .arrow {
     animation: blink 1s steps(1) infinite;
   }
-  .continue:hover,
-  .continue:focus-visible {
+  .title-continue:hover,
+  .title-continue:focus-visible {
     background: var(--amber);
     color: var(--ink);
   }
@@ -159,7 +159,7 @@ const saveFile = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .continue .arrow {
+    .title-continue .arrow {
       animation: none;
     }
   }
@@ -170,7 +170,7 @@ const saveFile = [
 
   // Tell the safety net in Base.astro that the intro script is running
   document.documentElement.classList.add('hero-ready');
-  const card = document.querySelector<HTMLElement>('.title-card')!;
+  const card = document.querySelector<HTMLElement>('#top')!;
   const inner = card.querySelector<HTMLElement>('.title-card-inner')!;
   const $ = (sel: string) => card.querySelectorAll(sel);
 
@@ -193,7 +193,7 @@ const saveFile = [
         .from($('.sub'), { opacity: 0, y: 12, duration: 0.5 }, '-=0.1')
         // Save file rows load one after another
         .from($('.save-row'), { opacity: 0, x: -8, stagger: 0.12, duration: 0.3, ease: 'steps(3)' }, '-=0.2')
-        .from($('.continue'), { opacity: 0, scale: 0.8, duration: 0.4, ease: 'back.out(3)' }, '-=0.1');
+        .from($('.title-continue'), { opacity: 0, scale: 0.8, duration: 0.4, ease: 'back.out(3)' }, '-=0.1');
 
       // On scroll the card drifts away and the year sinks behind it
       const scroll = { trigger: card, start: 'top top', end: 'bottom top', scrub: true };

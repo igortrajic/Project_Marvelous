@@ -437,7 +437,7 @@ const total = pad(services.length);
   import { gsap, reduceMotion } from '../scripts/motion';
   import { playStatic } from '../scripts/tv-static';
 
-  const section = document.querySelector<HTMLElement>('.services')!;
+  const section = document.querySelector<HTMLElement>('#level-select')!;
   const levels = [...section.querySelectorAll<HTMLElement>('.level')];
   const buttons = levels.map((l) => l.querySelector<HTMLButtonElement>('.level-btn')!);
   const panels = levels.map((l) => l.querySelector<HTMLElement>('.panel')!);

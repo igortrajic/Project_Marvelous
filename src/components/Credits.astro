@@ -234,7 +234,7 @@ const year = new Date().getFullYear();
   import { gsap, reduceMotion } from '../scripts/motion';
 
   if (!reduceMotion) {
-    const footer = document.querySelector<HTMLElement>('.credits')!;
+    const footer = document.querySelector<HTMLElement>('#credits')!;
     // Credits roll up into place, one line after another
     gsap.timeline({ scrollTrigger: { trigger: footer, start: 'top 75%', once: true } })
       .from(footer.querySelector('.thanks'), { opacity: 0, duration: 0.01 })

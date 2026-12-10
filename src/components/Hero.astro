@@ -206,7 +206,7 @@ const pad = (n: number) => String(n).padStart(4, '0');
 
   // Tell the safety net in Base.astro that the intro script is running
   document.documentElement.classList.add('hero-ready');
-  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const hero = document.querySelector<HTMLElement>('#top')!;
   const inner = hero.querySelector<HTMLElement>('.hero-inner')!;
   // Always search inside the hero: other sections use the same class names (e.g. .kicker)
   const $ = (sel: string) => hero.querySelectorAll(sel);
@@ -252,7 +252,7 @@ const pad = (n: number) => String(n).padStart(4, '0');
         yPercent: -15,
         opacity: 0.2,
         ease: 'none',
-        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
       });
     });
   }
