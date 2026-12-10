@@ -1,7 +1,7 @@
 // The agency's mission, written as a game's "main quest". My own words, built from what the agency says
 // about itself (tailor-made, one crew from idea to launch, based in Vevey): check against their wording.
 
-export interface Objective {
+interface Objective {
   title: string;
   text: string;
 }

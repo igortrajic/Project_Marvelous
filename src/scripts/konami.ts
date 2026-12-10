@@ -38,7 +38,7 @@ function togglePalette() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ink);
   document.dispatchEvent(new CustomEvent('palettechange'));
   showToast(secret ? 'Secret palette unlocked!' : 'Classic palette restored');
-  // Hook for later (the secret mini-game): listen for this event
+  // Other features listen for this event: CharacterSelect unlocks Pocket (and later, the secret mini-game)
   if (secret) document.dispatchEvent(new CustomEvent('secret:unlock'));
 }
 

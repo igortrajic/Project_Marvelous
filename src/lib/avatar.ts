@@ -88,7 +88,7 @@ const HAIR = {
 
 const MOUTHS = ['....mmmm....', '.....mm.....', '...m....m...\n....mmmm....'];
 
-export type HairStyle = keyof typeof HAIR;
+type HairStyle = keyof typeof HAIR;
 
 export interface Avatar {
   rows: string[];
